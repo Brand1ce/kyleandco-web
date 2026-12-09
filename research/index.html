@@ -553,7 +553,8 @@ body[data-page="research"] { --accent: var(--sky); }
 </section>
 <script>
 (function(){
-  function actionLabel(type) {
+  function actionLabel(type, status) {
+    if (status === 'upcoming') return 'Register';
     if (!type) return 'Watch';
     var t = type.toLowerCase();
     if (t === 'podcast') return 'Listen';
@@ -566,7 +567,7 @@ body[data-page="research"] { --accent: var(--sky); }
       : '<div class="webinar-date-col" style="display:flex;align-items:center;justify-content:center;"><div style="font-size:1.5rem;color:var(--slate);">—</div></div>';
 
     var action = a.url
-      ? '<div class="webinar-action"><a href="' + a.url + '" target="_blank" rel="noopener noreferrer">' + actionLabel(a.type) + ' <span aria-hidden="true">→</span></a></div>'
+      ? '<div class="webinar-action"><a href="' + a.url + '" target="_blank" rel="noopener noreferrer">' + actionLabel(a.type, a.status) + ' <span aria-hidden="true">→</span></a></div>'
       : '';
 
     var venue = a.venue ? ' · ' + a.venue : '';
