@@ -38,10 +38,11 @@ function pollTownhall() {
   var added = [];
 
   while (url) {
-    var resp = UrlFetchApp.fetch(url, {
+    var resp = th_fetchRetry_(url, {
       headers: { Authorization: 'Bearer ' + apiKey, Accept: 'application/json' },
       muteHttpExceptions: true
     });
+    if (!resp) { Logger.log('TH ML fetch unreachable after retries; will retry next run'); break; }
     if (resp.getResponseCode() >= 300) { Logger.log('TH ML fetch ' + resp.getResponseCode() + ': ' + resp.getContentText()); break; }
     var data = JSON.parse(resp.getContentText());
     (data.data || []).forEach(function (s) {
@@ -63,12 +64,28 @@ function pollTownhall() {
   if (added.length) Logger.log('TH invited: ' + JSON.stringify(added));
 }
 
+/** UrlFetchApp with backoff — Google's fetch layer throws transient "Address unavailable". */
+function th_fetchRetry_(url, opts) {
+  for (var i = 0; i < 4; i++) {
+    try {
+      return UrlFetchApp.fetch(url, opts);
+    } catch (err) {
+      Logger.log('TH fetch attempt ' + (i + 1) + ' failed: ' + err);
+      if (i < 3) Utilities.sleep(2000 * Math.pow(2, i));
+    }
+  }
+  return null;
+}
+
 function th_handleOne_(email, name, ev) {
   var lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
     if (TH_CONFIG.ADD_TO_GUEST_LIST) {
-      var attendees = ev.attendees || [];
+      // Re-read the live attendee list: patch replaces the whole array, so a stale
+      // snapshot would silently drop anyone added since this run started.
+      var fresh = Calendar.Events.get(TH_CONFIG.CAL_ID, TH_CONFIG.EVENT_ID);
+      var attendees = fresh.attendees || [];
       var already = attendees.some(function (a) { return (a.email || '').toLowerCase() === email; });
       if (!already) {
         attendees.push({ email: email });
