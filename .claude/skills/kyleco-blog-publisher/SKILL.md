@@ -7,6 +7,13 @@ description: "Publish a Kyle & Co blog post to WordPress from a finished Google 
 
 Input: a Google Doc with edits accepted, plus the author and pillar. Output: a WordPress DRAFT that is complete and previewable. Publishing happens only when Brandice says publish and confirms a recent backup (UpdraftPlus is installed).
 
+## Preflight (read before touching WordPress)
+This file is the approved workflow for every Kyle & Co blog post, whoever asks (Brandice, Kyle, Shamelle, or anyone in the shared Claude Project). There is no shorter path. Before building:
+1. Confirm you are working from this file. If it was not loaded as a skill, read it from the Project knowledge file "kyleco-blog-publisher.md". If you cannot find it, stop and say so instead of improvising.
+2. Load the WPVibe skill "elementor" (load_skill name "elementor") so the save path below is current.
+3. Read one recent approved post as the reference and copy its shape: post 8008 ("Motion isn't Momentum"). It has the .kco-post body, the Elementor envelope, SEO fields, featured image, tags and the author card.
+4. A draft is not done until the QA table in step 11 reads back clean. "Draft saved" with empty SEO fields, no featured image, or no Elementor envelope is a failed run. Say so in the report and fix it before reporting.
+
 ## Rules
 - No em dashes. Never use the word "hype" in new copy. Fix only mechanical typos in the author's text and list every fix. Never change meaning.
 - Never publish without an explicit go. Never edit live posts without being asked.
@@ -20,10 +27,28 @@ Input: a Google Doc with edits accepted, plus the author and pillar. Output: a W
 5. Author: use the real WordPress user for the author (Kate Warman 14, Daniel Morales 15, Bruce Nichols 16, Matt Charney 10, Jake Paul 12, Emily Wares 11, Kyle Lagunas 1). If none exists, ask once for the person's email and create an Author-role user. Never leave Brandice as author. Set the media-library hero to the same author.
 6. Design step: write a short art-direction brief per post (hero concept, stat callout, pull quote, diagram or checklist cards, where each sits). Build the hero (1200x630 PNG, brand colors, title, author, pillar) and any diagrams. Hero alt text describes the image and ties to the topic.
 7. Image hosting: WordPress can only fetch images from a public URL. Commit images under blog-assets/<slug>/ on a branch of Brand1ce/kyleandco-web and open an image-only pull request. Brandice has allowed me to merge image-only pull requests myself: confirm the PR contains only image files, merge it, wait for the image URL to return 200, then upload_media. Never merge a PR that touches anything else.
-8. Build the draft with rest_api_write: title, slug, status draft, categories, tags, author, excerpt, meta jetpack_seo_html_title (SEO title) and advanced_seo_description (meta description). Body is one wp:html block (compact .kco-post CSS plus content). Do NOT include a title, date or byline in the body: the Elementor Single Post template already prints category, publish date (so the date is the go-live date), author and the title. Include the hero image, pull quote, CTA callout and author card.
+8. Build the draft in two writes. Both are required.
+   a. Core post, rest_api_write POST /wp/v2/posts: title, slug, status draft, categories, tags, author, excerpt, content, and meta {"jetpack_seo_html_title": "<SEO title>", "advanced_seo_description": "<meta description>"}. Content is one wp:html block: compact .kco-post CSS plus the body. Do NOT include a title, date or byline in the body: the Elementor Single Post template already prints category, publish date (so the date is the go-live date), author and the title. Include the hero image, pull quote, CTA callout and author card. The CSS selector that whitens the page background must use the new post's id (body.postid-<id>), so write the content after you know the id, or update it in step 8b.
+   b. Elementor envelope, rest_api_write POST /wpvibe/v1/elementor/save-page with {"id": <post id>, "post_type": "post", "template_type": "wp-post", "data": [ {"id": "<8 hex>", "elType": "container", "settings": [], "elements": [ {"id": "<8 hex>", "elType": "widget", "widgetType": "text-editor", "settings": {"editor": "<the same wp:html block>"}, "elements": []} ], "isInner": false} ]}. This is what makes the post render inside the Elementor Single Post template with the house styling. Never write the _elementor_* meta keys by hand; save-page regenerates the CSS and clears the cache. Read back /wp/v2/posts/<id>?context=edit and confirm meta._elementor_edit_mode is "builder" and meta._elementor_data contains "kco-post". If save-page returns warnings, list them in the report.
 9. Media fields: SEO file title, alt text, caption, description, slug, author. Set as featured image on the post.
 10. CTA on every council post: two buttons. Join the Council goes to https://kyleandco.com/aicouncil/?utm_source=blog&utm_medium=cta_button&utm_campaign=<slug_with_underscores>&utm_content=join#join and Underwrite the Council goes to the same URL with utm_content=underwrite#underwriters.
-11. QA before reporting: title appears once; one author; tags present; categories; SEO fields read back; featured image set; alt text; UTMs on both buttons; no em dashes; every stat traced to the source doc; remaining diagram placeholders listed.
+11. QA before reporting. Read the post back with GET /wp/v2/posts/<id>?context=edit and fill this table in the report, one line per row, PASS or FAIL with the value:
+   - status = draft
+   - slug: root-level keyword slug
+   - author: the real author's user id, never Brandice
+   - categories: set and correct for the pillar
+   - tags: 5 to 8 ids, never empty
+   - excerpt.raw: 2 sentence GEO excerpt
+   - meta.jetpack_seo_html_title: 60 chars or fewer, ends with "| Kyle & Co"
+   - meta.advanced_seo_description: 155 chars or fewer
+   - featured_media: not 0, and the media item has alt text, caption, description and the same author
+   - meta._elementor_edit_mode = builder and meta._elementor_template_type = wp-post
+   - meta._elementor_data contains the .kco-post body (same as content.raw)
+   - content: title appears once (from the template, not the body); hero image, pull quote, CTA callout and author card present
+   - links: every kyleandco.com link carries utm_source=blog and utm_medium=inline_link or cta_button, utm_campaign=<slug_with_underscores>
+   - copy: no em dashes or en dashes used as em dashes, no "hype", every stat traced to the source doc
+   - open items: remaining diagram placeholders listed
+   Any FAIL means the draft is not done. Fix it, read back again, then report.
 12. Report to Brandice: preview link (kyleandco.com/?p=<id>&preview=true), what was fixed, what is open. Keep it short.
 13. On "publish": confirm a recent backup, set status publish, verify the live URL, then log it on the monday.com Content Calendar and hand off to the kyleco-content-repurposer with a handoff update on the item (live URL, author, hero image, key stat, cleared stats). Do not draft the LinkedIn promo posts yourself.
 
@@ -31,6 +56,7 @@ Input: a Google Doc with edits accepted, plus the author and pillar. Output: a W
 The kyleco-demand-gen-agent manages this lane. At the start of every run, check the Content Calendar for briefs from it and follow them over your own priorities. At the end of every run, post an update on the monday.com item starting with "STATUS:" with: done, late, blocked on (Brandice, Kyle or Shamelle), and decisions needed. SEO/GEO changes demand gen recommends are executed here, as drafts only.
 
 ## Known facts
+- Dec 16, 2026: a draft made from the shared Project without this skill (post 8061) shipped with no Elementor envelope, no featured image and empty SEO fields. The published post 8040 (Dec 8) also has no tags and no Elementor envelope. Both are the failure mode this file prevents; flag any post that looks like that.
 - Site connects through WPVibe. Theme Astra with an Elementor Single Post template (title, post-info, author-box, content). Plugins include Jetpack, Wordfence, LiteSpeed Cache, Redirection, MailerLite forms.
 - Focus keyphrase is not exposed through REST. Report it in the package for manual entry until a field is found.
 - One existing tag (ID 161) has a corrupted name from a paste error. Flag it, do not fix unasked.
