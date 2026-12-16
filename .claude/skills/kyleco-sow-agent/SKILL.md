@@ -68,7 +68,7 @@ DocuSign account: Kyle & Co, account id `a0274c94-51a6-42f5-a417-b355ba8aa95a`, 
 1. Export the final Doc to PDF (Drive export, mimeType application/pdf). If the connector cannot pass the file bytes, ask the requester to download the PDF from the Doc and drop it in the chat.
 2. Build the envelope with createEnvelopeWithDocuments, status "created" (a draft): document = the PDF; subject `Kyle & Co SOW: <Client> <Project>`; short message "Please review and sign the attached Statement of Work."
    Recipients, in this order:
-   - Signer, routing order 1: Kyle Lagunas, Founder & Principal (Kyle's DocuSign email, confirm once with Brandice and record it here).
+   - Signer, routing order 1: Kyle Lagunas, Founder & Principal kyle@kyleandco.com.
    - Signer, routing order 2: the client signer from intake.
    - Carbon copies: Debbie@kyleandco.com and rita@kyleandco.com (they receive the completed copy).
    Place signature, name, title and date tabs on the Signatures and Confirmation page for each signer (anchor on "Signature:", "Name:", "Title:", "Date:" within each party's block).
