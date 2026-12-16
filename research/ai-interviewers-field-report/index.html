@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>AI Interviewers Field Report | Kyle &amp; Co</title>
+<meta name="description" content="Six findings from the first wave of AI interviewer adoption, seven questions to answer before talking to vendors, and eight field guides for what comes next.">
+<link rel="canonical" href="https://kyleandco.com/research/ai-interviewers-field-report/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kyle &amp; Co">
+<meta property="og:url" content="https://kyleandco.com/research/ai-interviewers-field-report/">
+<meta property="og:title" content="AI Interviewers Field Report | Kyle &amp; Co">
+<meta property="og:description" content="Six findings from the first wave of AI interviewer adoption, seven questions to answer before talking to vendors, and eight field guides for what comes next.">
+<meta property="og:image" content="https://kyleandco.com/research/ai-interviewers-field-report/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cover of the AI Interviewers Field Report">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Interviewers Field Report | Kyle &amp; Co">
+<meta name="twitter:description" content="Six findings from the first wave of AI interviewer adoption, seven questions to answer before talking to vendors, and eight field guides for what comes next.">
+<meta name="twitter:image" content="https://kyleandco.com/research/ai-interviewers-field-report/img/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Report","name":"AI Interviewers: A Field Report from the First Wave of Adoption","alternateName":"AI Interviewers Field Report","description":"Six findings from the first wave of AI interviewer adoption, seven questions to answer before talking to vendors, and eight field guides for what comes next.","url":"https://kyleandco.com/research/ai-interviewers-field-report/","datePublished":"2026-11","inLanguage":"en","author":{"@type":"Organization","name":"Kyle & Co","url":"https://kyleandco.com/"},"publisher":{"@type":"Organization","name":"Kyle & Co","url":"https://kyleandco.com/"},"sponsor":{"@type":"Organization","name":"CodeSignal","url":"https://codesignal.com/"},"image":"https://kyleandco.com/research/ai-interviewers-field-report/img/og.png","about":["AI interviewers","talent acquisition","hiring technology evaluation"]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H95H1WFLGC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-H95H1WFLGC');</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261106">
+<script defer src="/assets/site.js"></script>
+<style>
+:root { --yb-navy-mid: #2D5C94; --yb-navy-dark: #172339; --yb-lilac-light: var(--lilac-soft); --yb-grad: linear-gradient(135deg, #9D92AD 0%, #9AB8DC 100%); }
+.yb-sec { padding: 6rem 2.5rem; position: relative; overflow: hidden; }
+.yb-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.yb-inner > *, .yb-hero-grid > *, .yb-two > * { min-width: 0; }
+.yb-sec h2, .yb-hero h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; }
+.yb-sec h2 { font-size: clamp(2.1rem, 3.6vw, 3rem); line-height: 1.08; margin-bottom: 1.5rem; }
+.yb-sec p, .yb-hero p { font-family: var(--font-body); font-size: 1.125rem; line-height: 1.65; }
+.yb-sec.light { background: var(--ivory); color: var(--navy); }
+.yb-sec.light h2 em { font-style: normal; color: inherit; font-weight: inherit; }
+.yb-sec.light p { color: var(--slate); }
+.yb-sec.navy { background: var(--navy); color: var(--ivory); }
+.yb-sec.navy h2 em, .yb-hero h1 em { font-style: normal; color: inherit; font-weight: inherit; }
+.yb-sec.mid { background: var(--yb-navy-mid); color: var(--ivory); }
+.yb-sec.mid h2 em { font-style: normal; color: inherit; font-weight: inherit; }
+.yb-num { font-family: var(--font-display); font-weight: 300; line-height: .9; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+
+/* brand shapes (flat, tone on tone) */
+.shape { position: absolute; pointer-events: none; z-index: 0; }
+.shape.ring { border-radius: 50%; border: 36px solid; }
+.shape.leaf { border-radius: 0 100% 0 100%; }
+.shape.wedge { border-radius: 100% 0 0 0; }
+
+/* hero */
+.yb-hero { background: var(--navy); color: var(--ivory); padding: 6rem 2.5rem 5rem; position: relative; overflow: hidden; }
+.yb-hero .shape.ring { width: 520px; height: 520px; right: -140px; bottom: -200px; border-color: rgba(154,184,220,.10); }
+.yb-hero .shape.leaf { width: 220px; height: 220px; left: -70px; top: -70px; background: rgba(193,186,205,.08); }
+.yb-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; }
+.yb-hero h1 { font-size: clamp(2.8rem, 5.6vw, 5rem); line-height: 1; color: var(--ivory); margin-bottom: 1.75rem; }
+.yb-hero h1 em { display: block; font-style: normal; color: inherit; font-weight: inherit; }
+.yb-hero p.sub { color: var(--ivory); max-width: 50ch; margin-bottom: 2.25rem; font-weight: 300; font-size: 1.25rem; }
+.yb-stage { background: var(--yb-grad); border-radius: var(--r-lg); padding: 3rem 2.5rem; display: flex; justify-content: center; }
+.yb-stage img { display: block; width: 100%; max-width: 340px; height: auto; border-radius: var(--r-lg); }
+.yb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 4rem; padding-top: 2.5rem; }
+.yb-stats .yb-num { display: block; font-size: clamp(3rem, 5vw, 4.5rem); color: var(--ivory); margin-bottom: .75rem; }
+.yb-stats span.cap { display: block; font-size: 1.0625rem; line-height: 1.5; color: var(--ivory); max-width: 28ch; }
+
+/* access gate (on navy) */
+.yb-gate { max-width: 440px; }
+.yb-gate [hidden] { display: none !important; }
+.yb-gate form { display: flex; flex-direction: column; gap: .75rem; }
+.yb-gate-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.yb-gate-note { font-size: .9rem; color: var(--ivory); line-height: 1.5; }
+.yb-gate-ok { font-size: 1rem; color: var(--ivory); line-height: 1.6; }
+.yb-gate-ok a { color: var(--ivory); text-decoration: underline; }
+.yb-btn { display: inline-flex; align-items: center; gap: .55rem; background: var(--ivory); color: var(--navy); border: none; border-radius: var(--r-pill); padding: 1.05rem 2rem; font: 500 1rem var(--font-body); text-decoration: none; cursor: pointer; transition: background .2s; align-self: flex-start; }
+.yb-btn:hover { background: #fff; }
+.yb-gate .kc-modal-btn { background: var(--ivory); color: var(--navy); align-self: flex-start; }
+.yb-btn-ghost { color: var(--ivory); text-decoration: none; font: 500 1rem var(--font-body); border: 1px solid var(--lilac-400); border-radius: var(--r-pill); padding: 1.05rem 2rem; transition: background .2s; }
+.yb-btn-ghost:hover { background: rgba(247,241,234,.12); }
+
+/* predicted / checked */
+.yb-two { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: start; }
+.yb-check { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+.yb-bigstat { background: var(--sky); border-radius: var(--r-lg); padding: 2rem 2.25rem; color: var(--navy); }
+.yb-bigstat .yb-num { display: block; font-size: clamp(4.5rem, 8vw, 7rem); color: var(--navy); }
+.yb-bigstat span.cap { display: block; font-size: 1rem; line-height: 1.4; margin-top: .75rem; max-width: 14ch; }
+.yb-divider { display: block; width: 44px; height: auto; margin: 0 auto 3rem; opacity: .85; }
+
+/* who we asked */
+.yb-who { display: grid; grid-template-columns: .8fr 1.2fr; gap: 4rem; align-items: start; }
+.yb-who .yb-num { font-size: clamp(5rem, 9vw, 8rem); color: var(--navy); display: block; margin-bottom: .5rem; }
+.yb-bar { display: flex; height: 64px; border-radius: var(--r-pill); overflow: hidden; margin: 2rem 0 1rem; }
+.yb-bar > div { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; }
+.yb-bar .a { width: 20%; background: var(--navy); color: var(--ivory); }
+.yb-bar .b { width: 80%; background: var(--sky); color: var(--navy); }
+.yb-legend { display: grid; grid-template-columns: 20% 80%; font-size: 1rem; line-height: 1.4; color: var(--navy); }
+.yb-legend div { padding-right: 1rem; }
+
+/* tiers */
+.yb-sec.navy .shape.wedge { width: 320px; height: 320px; right: -80px; top: -60px; background: rgba(193,186,205,.06); }
+.yb-tier-intro { max-width: 760px; margin-bottom: 3rem; }
+.yb-tier-intro p, .yb-tier-after p { color: var(--ivory); font-weight: 300; font-size: 1.1875rem; }
+.yb-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.yb-tier { position: relative; overflow: hidden; border-radius: var(--r-lg); padding: 2.75rem 2.5rem 2.5rem; color: var(--ivory); }
+.yb-tier::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--yb-grad); }
+.yb-tier.up { background: var(--yb-navy-mid); }
+.yb-tier.fr { background: var(--yb-navy-dark); }
+.yb-tier .shape { z-index: 0; }
+.yb-tier.up .shape.ring { width: 260px; height: 260px; right: -90px; bottom: -90px; border-width: 30px; border-color: rgba(154,184,220,.2); }
+.yb-tier.fr .shape.leaf { width: 200px; height: 200px; right: -50px; bottom: -50px; background: rgba(193,186,205,.15); }
+.yb-tier h3 { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: -.015em; margin-bottom: 2rem; color: var(--ivory); }
+.yb-tier-nums { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; }
+.yb-tier-nums .yb-num { display: block; font-size: clamp(4.5rem, 8.4vw, 7.5rem); color: var(--ivory); margin-bottom: .75rem; }
+.yb-tier-nums span.cap { display: block; font-size: 1.0625rem; line-height: 1.45; color: var(--ivory); max-width: 16ch; }
+.yb-tier-after { max-width: 760px; margin-top: 3rem; }
+
+/* parts */
+.yb-parts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.yb-part { grid-column: span 2; border-radius: var(--r-lg); padding: 2rem 1.75rem; color: var(--navy); }
+.yb-part:nth-child(n+4) { grid-column: span 3; }
+.yb-part.c1 { background: var(--sky); }
+.yb-part.c2 { background: var(--yb-lilac-light); }
+.yb-part.c3 { background: var(--cream); }
+.yb-part.c4 { background: var(--ivory); border: 1.5px solid rgba(39,55,82,.18); }
+.yb-part.c5 { background: var(--sky); }
+.yb-part .yb-num { display: block; font-size: 3.5rem; margin-bottom: 1rem; color: var(--navy); font-weight: 400; }
+.yb-part h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .6rem; color: var(--navy); }
+.yb-sec.light .yb-part p { font-size: 1.0625rem; line-height: 1.55; color: var(--navy); }
+
+/* closing */
+.yb-sec.mid { text-align: center; padding: 6.5rem 2.5rem; }
+.yb-sec.mid .shape.ring { width: 420px; height: 420px; left: -150px; bottom: -190px; border-color: rgba(154,184,220,.14); }
+.yb-sec.mid .shape.leaf { width: 200px; height: 200px; right: -40px; top: -50px; background: rgba(193,186,205,.14); }
+.yb-closer-inner { max-width: 680px; margin: 0 auto; }
+.yb-sec.mid p { color: var(--ivory); margin-bottom: 2.25rem; }
+.yb-closer-btns { display: flex; gap: 1.25rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.yb-sponsor { background: var(--ivory); padding: 2rem 2.5rem; }
+.yb-sponsor p { max-width: 1200px; margin: 0 auto; font: 400 .9375rem/1.6 var(--font-body); color: var(--slate); }
+
+@media (max-width: 1000px) {
+  .yb-parts { grid-template-columns: repeat(2, 1fr); }
+  .yb-part, .yb-part:nth-child(n+4) { grid-column: auto; }
+  .yb-part.c5 { grid-column: span 2; }
+}
+@media (max-width: 900px) {
+  .yb-sec, .yb-sec.mid { padding: 4rem 1.5rem; }
+  .yb-hero { padding: 4.5rem 1.5rem 3.5rem; }
+  .yb-hero-grid, .yb-two, .yb-who, .yb-tiers { grid-template-columns: 1fr; gap: 2.5rem; }
+  .yb-stage { padding: 2rem 1.5rem; }
+  .yb-stage img { max-width: 280px; }
+  .yb-stats { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; }
+  .yb-check { grid-template-columns: 1fr; gap: 1.5rem; }
+  .yb-tier { padding: 2.25rem 1.5rem 2rem; }
+  .yb-sponsor { padding: 1.75rem 1.5rem; }
+}
+@media (max-width: 560px) {
+  .yb-parts { grid-template-columns: 1fr; }
+  .yb-part, .yb-part.c5, .yb-part:nth-child(n+4) { grid-column: auto; }
+  .yb-gate-row { grid-template-columns: 1fr; }
+  .yb-bar > div { font-size: 1.1rem; }
+  .yb-legend { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+/* field report extras */
+.fg-quote { background: var(--sky); border-radius: var(--r-lg); padding: 2.5rem 2.75rem; color: var(--navy); }
+.fg-quote blockquote { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.25; letter-spacing: -.01em; margin: 0 0 1.25rem; color: var(--navy); }
+.fg-quote cite { display: block; font: 400 1rem/1.5 var(--font-body); font-style: normal; color: var(--navy); max-width: 46ch; }
+.fg-findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.fg-finding { position: relative; z-index: 1; background: var(--yb-navy-mid); border-radius: var(--r-lg); padding: 2.25rem 2rem; color: var(--ivory); }
+.fg-finding .yb-num { display: block; font-size: 3.25rem; color: var(--ivory); margin-bottom: 1rem; font-weight: 400; }
+.fg-finding p { color: var(--ivory); font-size: 1.125rem; line-height: 1.45; }
+.fg-qs { counter-reset: q; list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 3rem; }
+.fg-qs li { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; padding: 1.25rem 0; border-top: 1px solid rgba(39,55,82,.18); }
+.fg-qs li .yb-num { font-size: 2.75rem; color: var(--navy); font-weight: 400; line-height: 1; min-width: 2ch; }
+.fg-qs li h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.01em; color: var(--navy); margin-bottom: .4rem; }
+.fg-qs li p { font-size: 1rem; line-height: 1.5; color: var(--slate); }
+.fg-guides { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; }
+.fg-guide { border-radius: var(--r-lg); padding: 2rem 1.75rem; color: var(--navy); }
+.fg-guide:nth-child(4n+1) { background: var(--sky); }
+.fg-guide:nth-child(4n+2) { background: var(--yb-lilac-light); }
+.fg-guide:nth-child(4n+3) { background: var(--cream); }
+.fg-guide:nth-child(4n+4) { background: var(--ivory); border: 1.5px solid rgba(39,55,82,.18); }
+.fg-guide .cap { display: block; font: 500 .875rem/1.3 var(--font-body); color: var(--navy); margin-bottom: 1rem; }
+.fg-guide h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.01em; margin-bottom: .6rem; color: var(--navy); }
+.yb-sec.light .fg-guide p { font-size: 1rem; line-height: 1.5; color: var(--navy); }
+.fg-rec { max-width: 760px; margin-top: 2.5rem; }
+.fg-rec p { color: var(--navy); }
+.fg-rec a { color: var(--navy); text-decoration: underline; }
+@media (max-width: 1000px) { .fg-guides { grid-template-columns: repeat(2, 1fr); } .fg-findings { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .fg-qs { grid-template-columns: 1fr; gap: 0; } .fg-quote { padding: 2rem 1.5rem; } }
+@media (max-width: 560px) { .fg-guides, .fg-findings { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="research">
+
+<nav class="topbar">
+  <a href="/" class="topbar-brand">
+    <img src="/assets/img/logo-primary.svg" alt="Kyle &amp; Co">
+  </a>
+  <div class="topbar-nav">
+    <a href="/">Home</a>
+    <span class="kco-rd">
+      <a href="/research/" class="active">Resources</a>
+      <div class="kco-rd-menu">
+        <a href="/research/#research">Research</a>
+        <a href="/research/#podcasts">Podcasts</a>
+        <a href="/research/#hosted">Webinars</a>
+        <a href="/research/#appearances">Appearances</a>
+      </div>
+    </span>
+    <a href="/vendors/">For Vendors</a>
+    <a href="/aicouncil">AI Council</a>
+    <a href="/blog">Blog</a>
+  </div>
+  <a href="#" onclick="event.preventDefault();document.getElementById('kco-modal').classList.add('open')" class="topbar-cta">Book a discovery call</a>
+</nav>
+<div class="persona-band research"></div>
+
+<section class="yb-hero">
+  <span class="shape leaf" aria-hidden="true"></span>
+  <span class="shape ring" aria-hidden="true"></span>
+  <div class="yb-inner">
+    <div class="yb-hero-grid">
+      <div>
+        <h1>AI Interviewers <em>Field Report.</em></h1>
+        <p class="sub">We spent the better part of 2026 talking to talent leaders who deployed, piloted, or decided against AI interviewers. Here is what the first wave learned, the seven questions to answer before you talk to vendors, and eight field guides for what comes next.</p>
+        <div class="yb-gate" id="gate">
+          <a href="/research/ai-interviewers-field-report/Kyle-and-Co-AI-Interviewers-Field-Guide-Report.pdf" class="yb-btn" id="gateOpen" data-pdf>Read the Field Report <span aria-hidden="true">→</span></a>
+          <div id="gateForms" hidden>
+            <form id="gateEmailForm" novalidate>
+              <input required type="email" id="gateEmail" class="kc-input" placeholder="Work email" autocomplete="email" aria-label="Work email">
+              <button type="submit" class="kc-modal-btn" id="gateEmailSubmit">Read the Field Report <span aria-hidden="true">→</span></button>
+              <div class="yb-gate-note">Already on our list? You go straight in.</div>
+            </form>
+            <form id="gateNewForm" hidden>
+              <div class="yb-gate-ok">First time here. Tell us who you are and the report opens.</div>
+              <div class="yb-gate-row">
+                <input required type="text" name="name" class="kc-input" placeholder="First name" autocomplete="given-name" aria-label="First name">
+                <input required type="text" name="last_name" class="kc-input" placeholder="Last name" autocomplete="family-name" aria-label="Last name">
+              </div>
+              <input required type="text" name="company" class="kc-input" placeholder="Company" autocomplete="organization" aria-label="Company">
+              <button type="submit" class="kc-modal-btn" id="gateNewSubmit">Read the Field Report <span aria-hidden="true">→</span></button>
+              <div class="yb-gate-note">You will get Kyle &amp; Co research and event updates. Unsubscribe any time.</div>
+            </form>
+          </div>
+          <div class="yb-gate-ok" id="gateDone" hidden>Opening the report. If nothing happens, <a href="/research/ai-interviewers-field-report/Kyle-and-Co-AI-Interviewers-Field-Guide-Report.pdf">open it here</a>.</div>
+        </div>
+      </div>
+      <div class="yb-stage">
+        <img src="/research/ai-interviewers-field-report/img/cover.webp" width="934" height="1210" alt="Cover of the AI Interviewers Field Report">
+      </div>
+    </div>
+    <div class="yb-stats">
+      <div><span class="yb-num">6</span><span class="cap">findings from talent leaders who deployed, piloted, or decided against AI interviewers</span></div>
+      <div><span class="yb-num">7</span><span class="cap">questions to answer before talking to vendors</span></div>
+      <div><span class="yb-num">8</span><span class="cap">field guides, Guide 0 through Guide 7, each one usable on its own</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="yb-sec light" style="padding-bottom:3rem;">
+  <div class="yb-inner yb-two">
+    <h2>Every early adopter <em>would do it again.</em></h2>
+    <div>
+      <div class="fg-quote">
+        <blockquote>“I would do it again 100%. I believe there’s a place for these tools in our process.”</blockquote>
+        <cite>A talent leader whose team ran an AI interviewer in the recruiter screen for about a year, then removed it despite strongly positive candidate feedback.</cite>
+      </div>
+      <p style="margin-top:1.75rem;">Every organization in the report started with a pilot aimed at efficiency. They deployed at different stages of the hiring process and got widely different results. One thing held across all of them: every single one would consider using AI interviewers again, including the one that never made it out of pilot. The lesson they share is that they would start differently.</p>
+    </div>
+  </div>
+</section>
+
+<section class="yb-sec navy">
+  <span class="shape wedge" aria-hidden="true"></span>
+  <div class="yb-inner">
+    <div class="yb-tier-intro">
+      <h2>Six findings from <em>the first wave.</em></h2>
+      <p>The first adopters had no reference network, no peer group to call, and no industry RFI template. In many cases they were design partners for the vendors. The report pulls together what they did, what they experienced, and what they learned.</p>
+    </div>
+    <div class="fg-findings">
+      <div class="fg-finding"><span class="yb-num">1</span><p>Early adopters had to develop their own evaluation criteria.</p></div>
+      <div class="fg-finding"><span class="yb-num">2</span><p>Efficiency secured funding, but didn’t establish long-term value.</p></div>
+      <div class="fg-finding"><span class="yb-num">3</span><p>Placement in the hiring process shaped adoption and outcome.</p></div>
+      <div class="fg-finding"><span class="yb-num">4</span><p>The hardest problems only became visible after launch.</p></div>
+      <div class="fg-finding"><span class="yb-num">5</span><p>Operating the technology first informed future process redesign.</p></div>
+      <div class="fg-finding"><span class="yb-num">6</span><p>Organizational readiness and alignment shaped adoption.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="yb-sec light">
+  <div class="yb-inner">
+    <h2>Seven questions to answer <em>before talking to vendors.</em></h2>
+    <p style="max-width:760px;">The first wave learned these the hard way. Each question has its own field guide in the report.</p>
+    <ol class="fg-qs">
+      <li><span class="yb-num">1</span><div><h3>Are you buying efficiency or better hiring decisions?</h3><p>Efficiency may secure the budget. Hiring outcomes decide whether the investment was worth it.</p></div></li>
+      <li><span class="yb-num">2</span><div><h3>Whose work will AI replace, and how will they respond?</h3><p>Replacing recruiter screens is a different problem from adding AI to an underserved part of the process.</p></div></li>
+      <li><span class="yb-num">3</span><div><h3>What purpose does human review serve?</h3><p>Regulatory defensibility and decision quality may need different approaches. Be clear what reviewers evaluate.</p></div></li>
+      <li><span class="yb-num">4</span><div><h3>When will you know whether it’s working?</h3><p>Efficiency gains show up fast. Quality of hire and retention take longer. Set expectations before the anecdotes do.</p></div></li>
+      <li><span class="yb-num">5</span><div><h3>Is your organization ready to support AI interviewing?</h3><p>Regulatory exposure, legal readiness, leadership alignment, and the resources to sustain the effort.</p></div></li>
+      <li><span class="yb-num">6</span><div><h3>What will you test before candidates encounter it?</h3><p>A fast implementation does not remove the need for diligence. Validate the experience, outputs, and oversight before launch.</p></div></li>
+      <li><span class="yb-num">7</span><div><h3>Does your vendor have the expertise to guide you?</h3><p>In an emerging category, expertise matters more than feature lists. Look for legal, governance, and production know-how.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="yb-sec light" style="padding-top:0;">
+  <div class="yb-inner">
+    <img class="yb-divider" src="/assets/img/icon-ampersand.svg" alt="" aria-hidden="true">
+    <h2>Eight field guides for <em>what comes next.</em></h2>
+    <p style="max-width:760px;">Each one stands on its own. Share the one that answers your team’s immediate question, or work through the full sequence to prepare for vendor selection, implementation, piloting, and scale.</p>
+    <div class="fg-guides">
+      <div class="fg-guide"><span class="cap">Guide 0</span><h3>Getting aligned before you evaluate</h3><p>Assess organizational readiness and leadership alignment before engaging vendors.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 1</span><h3>Framing the business case</h3><p>Build the case for efficiency and establish how you’ll measure hiring outcomes.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 2</span><h3>Choosing where it goes</h3><p>Determine where AI fits in the hiring process and whose work it affects.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 3</span><h3>Designing human oversight</h3><p>Define what reviewers are responsible for and how oversight will work in practice.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 4</span><h3>Setting the evidence horizon</h3><p>Establish what you can measure, when results will be available, and how you’ll evaluate progress in the meantime.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 5</span><h3>Navigating compliance</h3><p>Understand your regulatory environment and governance requirements before committing.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 6</span><h3>Pre-launch calibration</h3><p>Test the technology, candidate experience, and review process before going live.</p></div>
+      <div class="fg-guide"><span class="cap">Guide 7</span><h3>Evaluating the partner</h3><p>Assess the vendor’s expertise, evaluation methods, and experience supporting production deployments.</p></div>
+    </div>
+    <div class="fg-rec">
+      <p><strong>Our recommendation: start with Guide 0.</strong> Every practitioner we interviewed had to confront organizational readiness at some point. Have that conversation before you commit, not after implementation. Then take the <a href="/research/category-compass/">Category Compass on AI Interviewers</a> into vendor selection.</p>
+    </div>
+  </div>
+</section>
+
+<section class="yb-sec mid">
+  <span class="shape ring" aria-hidden="true"></span>
+  <span class="shape leaf" aria-hidden="true"></span>
+  <div class="yb-inner">
+    <div class="yb-closer-inner">
+      <h2>Read the report, <em>then run the guides on your own plan.</em></h2>
+      <p>Where does your team sit on readiness, business case, placement, oversight, evidence, compliance, calibration, and partner? If you want to work through it with us, we run workshops and advisory built on this research.</p>
+      <div class="yb-closer-btns">
+        <a href="/research/ai-interviewers-field-report/Kyle-and-Co-AI-Interviewers-Field-Guide-Report.pdf" class="yb-btn" data-pdf>Read the Field Report <span aria-hidden="true">→</span></a>
+        <a href="#" onclick="event.preventDefault();document.getElementById('kco-modal').classList.add('open')" class="yb-btn-ghost">Book a discovery call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="yb-sponsor"><p>Research sponsored by CodeSignal. Kyle &amp; Co conducted the interviews and the analysis and retained editorial control over the findings and conclusions.</p></div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">Kyle &amp; Co</a>
+    <nav class="footer-links">
+      <a href="/research/">Resources</a>
+      <a href="/vendors/">For Vendors</a>
+      <a href="/aicouncil">AI Council</a>
+      <a href="/blog">Blog</a>
+    </nav>
+    <div class="footer-copy">&copy; 2026 Kyle &amp; Co.</div>
+  </div>
+</footer>
+
+<!-- KCO CONTACT MODAL -->
+<div id="kco-modal" class="kc-modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="kc-modal-box">
+    <button class="kc-modal-close" onclick="document.getElementById('kco-modal').classList.remove('open')" aria-label="Close">&#x2715;</button>
+    <div id="kco-form-view">
+      <div class="kc-modal-eyebrow">Kyle &amp; Co</div>
+      <h3 class="kc-modal-title">Let's talk about <em>your work.</em></h3>
+      <p class="kc-modal-sub">Tell us where you're starting from. Kyle &amp; Co typically responds within two business days.</p>
+      <iframe name="ml-kco-c-frame" style="display:none;"></iframe>
+      <form action="https://assets.mailerlite.com/jsonp/1555935/forms/185371122148050837/subscribe" method="post" target="ml-kco-c-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;">
+          <input required type="text" name="fields[name]" placeholder="First name" class="kc-input">
+          <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
+        </div>
+        <input required type="email" name="fields[email]" placeholder="Work email" class="kc-input" style="margin-bottom:.75rem;">
+        <input required type="text" name="fields[company]" placeholder="Company" class="kc-input" style="margin-bottom:.75rem;">
+        <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+        <button type="submit" class="kc-modal-btn">Send message <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div id="kco-success" style="display:none;padding:2rem 0;text-align:center;">
+      <div class="kc-modal-eyebrow">Message received</div>
+      <h3 class="kc-modal-title" style="font-size:1.75rem;">We'll be in touch.</h3>
+      <p class="kc-modal-sub">Kyle &amp; Co typically responds within two business days. Need to chat sooner? Reach out at <a href="mailto:info@kyleandco.com" style="color:var(--navy);font-weight:500;">info@kyleandco.com</a>.</p>
+    </div>
+  </div>
+</div>
+<style>
+.kc-modal-overlay{ display: none; position: fixed; inset: 0; background: rgba(23,35,57,.55); z-index: 300; align-items: flex-start; justify-content: center; padding: 5rem 1.5rem 3rem; overflow-y: auto; }
+.kc-modal-overlay.open{ display: flex; animation: kcFadeUp .3s cubic-bezier(.22,1,.36,1); }
+@keyframes kcFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kc-modal-box{ background: var(--ivory); max-width: 540px; width: 100%; border-radius: 16px; padding: 2.75rem; position: relative; box-shadow: 0 30px 80px rgba(23,35,57,.25); }
+.kc-modal-close{ position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; font-size: 1.2rem; color: var(--slate); cursor: pointer; padding: .3rem .6rem; line-height: 1; }
+.kc-modal-eyebrow{ font-family: var(--font-mono); font-size: .875rem; color: var(--lilac-900); font-weight: 500; margin-bottom: .9rem; }
+.kc-modal-title{ font-family: var(--font-display); font-size: 1.85rem; font-weight: 400; line-height: 1.1; letter-spacing: -.02em; color: var(--navy); margin-bottom: .9rem; }
+.kc-modal-title em{ font-style: normal; color: inherit; font-weight: inherit; }
+.kc-modal-sub{ font-size: .93rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.75rem; }
+.kc-input{ width: 100%; padding: .8rem 1rem; border: 1px solid #9684A4; border-radius: 8px; font-size: .9rem; font-family: inherit; color: var(--navy); background: #fff; outline: none; transition: border-color .15s; display: block; }
+.kc-input:focus{ border-color: var(--navy); }
+.kc-input::placeholder{ color: var(--lilac); }
+.kc-modal-btn{ margin-top: .25rem; background: var(--navy); color: var(--ivory); border: none; border-radius: 100px; padding: 1rem 1.75rem; font-size: .9rem; font-weight: 500; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; transition: opacity .15s; }
+.kc-modal-btn:hover{ opacity: .88; }
+</style>
+<script>document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".kc-modal-overlay.open").forEach(function(m){m.classList.remove("open");});});</script>
+
+<script src="app.js" defer></script>
+<script src="/assets/js/antibot.js" defer></script>
+</body>
+</html>
