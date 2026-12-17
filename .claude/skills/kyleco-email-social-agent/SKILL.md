@@ -78,11 +78,22 @@ Brandice edits copy in MailerLite between turns. Never regenerate from a stale b
 ## Social (LinkedIn)
 Work from the content repurposer's brief; if there is none, run the repurposer first. Produce the social assets with it: captions plus motion-first visuals (video, GIF, animation) rather than static images.
 
-One post per item: hook first line, 3 to 6 short lines, one link with UTM, 0 to 2 hashtags, two caption options. Write honoree and partner tags as [@Name] placeholders.
+One post per item: hook first line, 3 to 6 short lines, one link with UTM, 0 to 2 hashtags, one caption only (no A/B options). Write honoree and partner tags as [@Name] placeholders.
 
 Posting schedule (default, confirm with Brandice): Mon, Wed and Thu at 9:00 AM EST, with 10:30 AM EST as the second slot. Check the Content Calendar first so no two posts share a slot. Label each Tease, Launch or Sustain.
 
 Put every post in the monday.com Content Calendar (board 9622147123, current quarter group): name "LinkedIn (DRAFT): <topic>", Work Type LinkedIn, Status Not Started, Assigned Shamelle Crawford (user id 77199208), Scheduled Date and Scheduled Time set, Notes with source URL. Add captions, first comment, asset link and open items as an update on the item. Shamelle posts to LinkedIn herself from the item. Never post or schedule on LinkedIn directly. Respect LinkedIn platform rules and the cadence calendar.
+
+### Creative lives in Figma (Dec 2026 rule)
+All LinkedIn creative is built in the Figma file "Kyle & Co. Social Images" (file key A8hr3xnFn63zc0tZmcjqOH). No Claude Design artifacts and no local-only PNGs for social.
+- Start: create_session on that file key, load skill resource:figma-use (plus resource:figma-generate-design for writes), pass sessionId on every call.
+- Clone the "New design system" carousel templates (cover 3:4, stat 3:14, half stat 3:24, close 3:34): 1080x1080, Fraunces SemiBold headline (80 on cover slides, 96 elsewhere), Roboto Regular 40 subline, pill Roboto Medium 28 radius 100, logo image 81x72 bottom-right, content frame at x72. Put each post in its own section, one section per post.
+- Each post needs its own personality, never seven identical cards: real report cover (cropped with sips, tilted with a soft shadow), a data element (bar, tile row, big numeral), a gradient, the blog featured image (landscape, not square-cropped), a headshot, or a date block. Store imported images as rectangles with image fills in the Assets section (33:2); upload with upload_assets (count plus nodeIds, then multipart POST file=@path to the submitUrl, use the returned imageHash).
+- Check every frame with get_screenshot before exporting. Watch for headline wrap, overlap with the subline or logo, and white auto-layout fills.
+- Export each frame as PNG with download_assets (curl the export URL), name files NN-topic-slide.png.
+
+### Files go on the monday item, not Drive
+Shamelle downloads the creative from the Content Calendar item. For each PNG: get_asset_upload_url (fileName, fileSize, contentType image/png), HTTP PUT the raw bytes with Content-Type image/png and capture the ETag header, then finalize_asset_upload with uploadId, etag, itemId and columnId "files". Also set the Link column (link_mm09dh6x) to the post's Figma section URL so edits are one click away. The item update is external-facing for Shamelle, so it holds only what she needs to post: a bold Post line (date, time, format and slide order), the caption with hashtags, and the first comment with the UTM link and [@Tag] placeholders. No caption options, no source checks, no flags, no notes to Brandice. Open questions go in the reply to Brandice, not on the item. Two posts on the same topic the same day is fine; the company page has not posted before.
 
 ## Onboarding sequence (new subscribers)
 Kyle & Co has no welcome or nurture series. Confirmation workflows exist per form (Council sign up, toolkit and report downloads, event registrations, "AI Council Followers — Welcome"), but a person who joins the general list gets nothing. Build one when Brandice says "build the onboarding sequence". Draft only: the automation stays disabled until she enables it herself.
