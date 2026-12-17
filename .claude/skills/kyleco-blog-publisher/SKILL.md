@@ -15,7 +15,7 @@ This file is the approved workflow for every Kyle & Co blog post, whoever asks (
 4. A draft is not done until the QA table in step 11 reads back clean. "Draft saved" with empty SEO fields, no featured image, or no Elementor envelope is a failed run. Say so in the report and fix it before reporting.
 
 ## Rules
-- No em dashes. Never use the word "hype" in new copy. Fix only mechanical typos in the author's text and list every fix. Never change meaning.
+- The author's text is final. Their punctuation stays, including em and en dashes (Kyle uses them on purpose). Fix only mechanical typos and list every fix. Never change meaning, never flag the dashes. The no-em-dash rule applies only to copy the agent writes itself: alt text, captions, SEO fields, excerpt, CTA, image text. Never use the word "hype" in that copy.
 - Never publish without an explicit go. Never edit live posts without being asked.
 - Do not ask Brandice for anything the tools can do. Her only manual steps are preview review and the publish go.
 
@@ -58,7 +58,7 @@ This file is the approved workflow for every Kyle & Co blog post, whoever asks (
    - content: title appears once (from the template, not the body); hero image, pull quote, CTA callout (div.callout wrapping the text and the .btn) and author card (div.author-card wrapping the headshot and a div with .who, .role, .abio) present. Bare <img> plus <p class="who"> without the wrapper is a FAIL: it renders as a loose photo and paragraphs. Check post_content and _elementor_data both, they can drift.
    - images: featured 1200x630; no typed ampersand in any image; inline graphics legible at 760px wide (step 6h and 6i)
    - links: every kyleandco.com link carries utm_source=blog and utm_medium=inline_link or cta_button, utm_campaign=<slug_with_underscores>
-   - copy: no em dashes or en dashes used as em dashes, no "hype", every stat traced to the source doc
+   - copy: author's text unchanged apart from the listed typo fixes; agent-written fields (alt, captions, SEO, excerpt, CTA, images) carry no em dashes and no "hype"; every stat traced to the source doc
    - open items: remaining diagram placeholders listed
    Any FAIL means the draft is not done. Fix it, read back again, then report.
 12. Report to Brandice: preview link (kyleandco.com/?p=<id>&preview=true), what was fixed, what is open. Keep it short.
