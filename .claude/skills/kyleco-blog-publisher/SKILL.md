@@ -15,7 +15,7 @@ This file is the approved workflow for every Kyle & Co blog post, whoever asks (
 4. A draft is not done until the QA table in step 11 reads back clean. "Draft saved" with empty SEO fields, no featured image, or no Elementor envelope is a failed run. Say so in the report and fix it before reporting.
 
 ## Rules
-- No em dashes. Never use the word "hype" in new copy. Fix only mechanical typos in the author's text and list every fix. Never change meaning.
+- The author's text is final. Their punctuation stays, including em and en dashes (Kyle uses them on purpose). Fix only mechanical typos and list every fix. Never change meaning, never flag the dashes. The no-em-dash rule applies only to copy the agent writes itself: alt text, captions, SEO fields, excerpt, CTA, image text. Never use the word "hype" in that copy.
 - Never publish without an explicit go. Never edit live posts without being asked.
 - Do not ask Brandice for anything the tools can do. Her only manual steps are preview review and the publish go.
 
@@ -32,6 +32,11 @@ This file is the approved workflow for every Kyle & Co blog post, whoever asks (
    d. Get the PNG. In Claude Code: render the artboard body with Playwright chromium at 1200x630 (Google Fonts css2 link for Fraunces and Roboto, wait for fonts) to featured.png, then look at it. In the claude.ai Project (no local browser): send the canvas link, ask the requester to use Share > Export > PNG and drop the file into the chat, then continue.
    e. Reference run: canvas https://claude.ai/artifact/DKS4bHDum9qDmpASRstKhi and blog-assets/talent-leaders-no-it-depends/featured.png (post 8061).
    Hero alt text describes the image and ties to the topic. Body diagrams follow the same design rules.
+   f. Ampersand check, every image: the only ampersand allowed in any graphic is the brand glyph file assets/img/icon-ampersand.svg or the one inside the logo file. If an "&" was typed in any display font (headline, watermark, source line), the image fails. The one exception is the small Roboto role line "Founder & Principal Analyst" under the headshot, which matches the approved reference. Write "Kyle and Co" or "our analysis" instead of typing "Kyle & Co" in a graphic. Post 8084 (Dec 17, 2026) shipped with a Fraunces "&" watermark; that is the failure this step catches.
+   g. Featured image is 1200x630 only. Never square, never 1600x1600.
+   h. Inline graphics (tables, stat cards) are read inside the 760px post column, so design them AT that width: an HTML artboard 760px wide, type no smaller than 13px (sources) and 15px (labels), body text 16px, stat numerals 60px or larger, then render at device scale 2 (1520px wide PNG). A 1600px-wide graphic with 14px type shrinks to about 6px on the page and cannot be read; post 8084 shipped that way. Keep tables to four columns at most; stack rows as cards rather than adding columns. Put the full source list in the figcaption, keep only a short source line in the image.
+   i. Legibility check before upload: open the rendered PNG scaled to 760px wide (sips -Z 760 copy.png) and look at it. If any text is hard to read at that size, enlarge the type or cut words, then re-render.
+   j. Local render path (Claude Code, no Playwright needed): write the artboard as HTML with the Google Fonts css2 link, inline the logo and ampersand SVGs with fill attributes set, then run Google Chrome headless: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=2 --virtual-time-budget=8000 --window-size=<w>,<h> --screenshot=out.png file.html`. Get <h> by having the page write its content height into a data attribute and reading it with --dump-dom.
 7. Image hosting: WordPress can only fetch images from a public URL. Commit images under blog-assets/<slug>/ on a branch of Brand1ce/kyleandco-web and open an image-only pull request. Brandice has allowed me to merge image-only pull requests myself: confirm the PR contains only image files, merge it, wait for the image URL to return 200, then upload_media. Never merge a PR that touches anything else.
 8. Build the draft in two writes. Both are required.
    a. Core post, rest_api_write POST /wp/v2/posts: title, slug, status draft, categories, tags, author, excerpt, content, and meta {"jetpack_seo_html_title": "<SEO title>", "advanced_seo_description": "<meta description>"}. Content is one wp:html block: compact .kco-post CSS plus the body. Do NOT include a title, date or byline in the body: the Elementor Single Post template already prints category, publish date (so the date is the go-live date), author and the title. Include the hero image, pull quote, CTA callout and author card. The CSS selector that whitens the page background must use the new post's id (body.postid-<id>), so write the content after you know the id, or update it in step 8b.
@@ -50,9 +55,10 @@ This file is the approved workflow for every Kyle & Co blog post, whoever asks (
    - featured_media: not 0, and the media item has alt text, caption, description and the same author
    - meta._elementor_edit_mode = builder and meta._elementor_template_type = wp-post
    - meta._elementor_data contains the .kco-post body (same as content.raw)
-   - content: title appears once (from the template, not the body); hero image, pull quote, CTA callout and author card present
+   - content: title appears once (from the template, not the body); hero image, pull quote, CTA callout (div.callout wrapping the text and the .btn) and author card (div.author-card wrapping the headshot and a div with .who, .role, .abio) present. Bare <img> plus <p class="who"> without the wrapper is a FAIL: it renders as a loose photo and paragraphs. Check post_content and _elementor_data both, they can drift.
+   - images: featured 1200x630; no typed ampersand in any image; inline graphics legible at 760px wide (step 6h and 6i)
    - links: every kyleandco.com link carries utm_source=blog and utm_medium=inline_link or cta_button, utm_campaign=<slug_with_underscores>
-   - copy: no em dashes or en dashes used as em dashes, no "hype", every stat traced to the source doc
+   - copy: author's text unchanged apart from the listed typo fixes; agent-written fields (alt, captions, SEO, excerpt, CTA, images) carry no em dashes and no "hype"; every stat traced to the source doc
    - open items: remaining diagram placeholders listed
    Any FAIL means the draft is not done. Fix it, read back again, then report.
 12. Report to Brandice: preview link (kyleandco.com/?p=<id>&preview=true), what was fixed, what is open. Keep it short.
