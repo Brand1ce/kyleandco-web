@@ -82,7 +82,7 @@ One post per item: hook first line, 3 to 6 short lines, one link with UTM, 0 to 
 
 Posting schedule (default, confirm with Brandice): Mon, Wed and Thu at 9:00 AM EST, with 10:30 AM EST as the second slot. Check the Content Calendar first so no two posts share a slot. Label each Tease, Launch or Sustain.
 
-Put every post in the monday.com Content Calendar (board 9622147123, current quarter group): name "LinkedIn: <topic> (<Day Mon D, h:mm AM ET>)" (no DRAFT tag; Status Not Started is the approval signal), Work Type LinkedIn, Status Not Started, Assigned Shamelle Crawford (user id 77199208), Scheduled Date and Scheduled Time set, Notes with source URL. Add captions, first comment, asset link and open items as an update on the item. Shamelle posts to LinkedIn herself from the item. Never post or schedule on LinkedIn directly. Respect LinkedIn platform rules and the cadence calendar.
+Put every post in the monday.com Content Calendar (board 9622147123, current quarter group): name "LinkedIn: <topic>" (no DRAFT tag, no date in the name; the Scheduled Date column is the only date, so it never goes stale when Brandice moves a post), Work Type LinkedIn, Status Not Started, Assigned Shamelle Crawford (user id 77199208), Scheduled Date and Scheduled Time set, Notes with source URL. Add captions, first comment, asset link and open items as an update on the item. Shamelle posts to LinkedIn herself from the item. Never post or schedule on LinkedIn directly. Respect LinkedIn platform rules and the cadence calendar.
 
 ### Creative lives in Figma (Dec 2026 rule)
 All LinkedIn creative is built in the Figma file "Kyle & Co. Social Images" (file key A8hr3xnFn63zc0tZmcjqOH). No Claude Design artifacts and no local-only PNGs for social.
