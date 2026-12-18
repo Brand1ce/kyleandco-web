@@ -192,6 +192,23 @@ body[data-page="research"] { --accent: var(--sky); }
 .upcoming-sub { font-size: .85rem; color: rgba(247,241,234,.55); line-height: 1.5; }
 
 /* Hosted webinars grid */
+.upcoming { background: var(--ivory); padding: 0 2.5rem 4rem; }
+.upcoming-inner { max-width: 1280px; margin: 0 auto; background: var(--white); border-radius: 28px; padding: 1.25rem; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2.5rem; align-items: center; }
+.upcoming-art { display: block; border-radius: 20px; overflow: hidden; aspect-ratio: 1200 / 630; }
+.upcoming-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.upcoming-body { padding: 1rem 2rem 1rem 0; }
+.upcoming-flag { display: inline-flex; align-items: center; gap: .55rem; font: 500 .875rem/1.2 var(--font-body); color: var(--navy); margin-bottom: 1rem; }
+.upcoming-flag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.upcoming h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 2.6vw, 2.35rem); line-height: 1.08; letter-spacing: -.02em; color: var(--navy); margin-bottom: 1rem; text-wrap: balance; }
+.upcoming-when { font: 500 1.0625rem/1.5 var(--font-body); color: var(--navy); margin-bottom: .75rem; }
+.upcoming-sub { font: 400 1.0625rem/1.6 var(--font-body); color: var(--slate); margin-bottom: 1.75rem; max-width: 46ch; text-wrap: pretty; }
+.upcoming-cta { display: inline-flex; align-items: center; gap: .5rem; background: var(--navy); color: var(--ivory); border-radius: var(--r-pill); padding: 1rem 1.9rem; font: 500 1rem var(--font-body); text-decoration: none; transition: background .2s; }
+.upcoming-cta:hover { background: var(--navy-700); }
+@media (max-width: 900px) {
+  .upcoming { padding: 0 1.5rem 3rem; }
+  .upcoming-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .upcoming-body { padding: 0 .75rem 1rem; }
+}
 .hosted { background: var(--white); padding: 5rem 2.5rem; }
 .hosted-inner { max-width: 1200px; margin: 0 auto; }
 .hosted-head { margin-bottom: 3rem; }
@@ -262,6 +279,25 @@ body[data-page="research"] { --accent: var(--sky); }
   <div class="hero-research-inner">
     <h1>Kyle &amp; Co produces the research HR uses to defend the calls <em>that have to hold up.</em></h1>
     <p class="sub">Built on surveys with thousands of senior HR and TA leaders, authored alongside the practitioners shaping the work. HR teams carry it into tool evaluations and strategy calls; the vendors building for the function use it to see where they stand.</p>
+  </div>
+</section>
+
+<!-- ═══ UPCOMING WEBINAR ═══ -->
+<section class="upcoming" aria-labelledby="upcoming-title">
+  <div class="upcoming-inner">
+    <a class="upcoming-art" href="/resources/events/ai-interviewers-webinar/?utm_source=kyleandco_website&amp;utm_medium=resources_upcoming&amp;utm_campaign=ai_interviewers_webinar_2027" tabindex="-1" aria-hidden="true">
+      <picture>
+        <source srcset="/resources/events/ai-interviewers-webinar/img/featured.webp 1200w, /resources/events/ai-interviewers-webinar/img/featured@2x.webp 2400w" sizes="(max-width: 900px) 100vw, 680px" type="image/webp">
+        <img src="/resources/events/ai-interviewers-webinar/img/featured.png" width="1200" height="630" alt="">
+      </picture>
+    </a>
+    <div class="upcoming-body">
+      <span class="upcoming-flag">Upcoming live webinar</span>
+      <h2 id="upcoming-title">Efficiency got the budget. It didn’t prove the value.</h2>
+      <p class="upcoming-when">Thursday, February 18, 2027<br>10am PT / 1pm ET</p>
+      <p class="upcoming-sub">What the first wave of AI interviewer adopters learned, and the seven questions to answer before your next vendor call.</p>
+      <a class="upcoming-cta" href="/resources/events/ai-interviewers-webinar/?utm_source=kyleandco_website&amp;utm_medium=resources_upcoming&amp;utm_campaign=ai_interviewers_webinar_2027">Save my seat <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -500,7 +536,7 @@ body[data-page="research"] { --accent: var(--sky); }
 
       <a href="/resources/events/ai-interviewers-webinar/?utm_source=kyleandco_website&amp;utm_medium=resources_webinars&amp;utm_campaign=ai_interviewers_webinar_2027" class="hosted-card">
         <div class="hosted-card-art">
-          <img src="/research/ai-interviewers-field-report/img/og.png" alt="AI Interviewers Field Report" loading="lazy">
+          <img src="/resources/events/ai-interviewers-webinar/img/featured.webp" alt="Efficiency got the budget. It didn’t prove the value. Live webinar, February 18, 2027" loading="lazy">
         </div>
         <div class="hosted-card-body">
           <div class="hosted-card-tag">Live webinar · Feb 18 · 10am PT / 1pm ET</div>
