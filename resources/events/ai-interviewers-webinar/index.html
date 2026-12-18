@@ -109,6 +109,9 @@ html { scroll-behavior: smooth; }
 .wb-thanks h2 { margin-bottom: 1rem; }
 .wb-thanks p { color: var(--navy); }
 .wb-sink { display: none; }
+.wb-cal { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.wb-sec a.wb-cal-btn { display: inline-flex; align-items: center; border: 1.5px solid var(--navy); border-radius: var(--r-pill); padding: .8rem 1.4rem; font: 500 1rem var(--font-body); color: var(--navy); text-decoration: none; }
+.wb-sec a.wb-cal-btn:hover { background: var(--navy-50); }
 
 @media (max-width: 900px) {
   .wb-sec { padding: 2.25rem 1.5rem; }
@@ -268,6 +271,11 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="wb-thanks" id="regThanks" hidden tabindex="-1">
         <p>You are registered. We will email the link and a reminder before we start. The report is here if you want to read ahead: <a href="/research/ai-interviewers-field-report/?utm_source=kyleandco_website&amp;utm_medium=webinar_thankyou&amp;utm_campaign=ai_interviewers_webinar">[report link]</a>. Eight guides each stand on their own, so forward the one your team needs.</p>
+        <div class="wb-cal">
+          <a class="wb-cal-btn" href="cal.php?p=google" target="_blank" rel="noopener">Add to Google Calendar</a>
+          <a class="wb-cal-btn" href="cal.php?p=outlook" target="_blank" rel="noopener">Add to Outlook</a>
+          <a class="wb-cal-btn" href="cal.php?p=ics">Apple / .ics</a>
+        </div>
       </div>
       <iframe name="reg_sink" class="wb-sink" tabindex="-1" aria-hidden="true" title="registration"></iframe>
     </div>
