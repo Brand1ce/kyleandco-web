@@ -4,7 +4,7 @@
  * Calendars and MailerLite emails point here, so the Zoom URL lives in one place.
  * Until the Zoom link is set, this sends people to the registration page.
  */
-$zoom = '';   // paste the Zoom webinar join URL here
+$zoom = 'https://us06web.zoom.us/j/83406815823?pwd=z402udgVvPIaJSpJzOV7uLNLSa1RBa.1';
 $fallback = 'https://kyleandco.com/resources/events/ai-interviewers-webinar/';
 header('Cache-Control: no-store');
 header('Location: ' . ($zoom !== '' ? $zoom : $fallback), true, 302);
