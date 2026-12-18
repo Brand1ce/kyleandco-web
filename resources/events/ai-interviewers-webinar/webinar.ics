@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kyle & Co//Webinar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ai-interviewers-webinar-20270218@kyleandco.com
+DTSTAMP:20261218T200000Z
+DTSTART:20270218T180000Z
+DTEND:20270218T190000Z
+SUMMARY:Kyle & Co webinar: Efficiency got the budget. It didn’t prove the value.
+DESCRIPTION:What the first wave of AI interviewer adopters learned\, and the seven questions to answer before your next vendor call. Live with Kyle Lagunas. Join here: https://kyleandco.com/resources/events/ai-interviewers-webinar/join/
+LOCATION:https://kyleandco.com/resources/events/ai-interviewers-webinar/join/
+URL:https://kyleandco.com/resources/events/ai-interviewers-webinar/join/
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:Webinar starts in 15 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR
