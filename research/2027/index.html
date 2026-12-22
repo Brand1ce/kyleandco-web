@@ -99,6 +99,16 @@
 @keyframes ra-dot { from { opacity: 0; } }
 @keyframes ra-fade { from { opacity: 0; } }
 
+.ra-pair { max-width: 1200px; margin: clamp(2.5rem, 5vw, 4.5rem) auto 0; color: var(--navy); }
+.ra-pair h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 .75rem; }
+.ra-lead { max-width: 62ch; line-height: 1.7; margin-bottom: 1.75rem; }
+.ra-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.ra-duo article { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 20px; background: var(--ivory); line-height: 1.65; }
+.ra-duo .next { background: #cfdff2; }
+.ra-duo h4 { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; }
+.ra-out { font-weight: 500; margin-top: -.5rem; }
+.ra-duo div { margin-top: auto; padding-top: .75rem; }
+@media (max-width: 760px) { .ra-duo { grid-template-columns: minmax(0,1fr); } }
 .ra-flag { background: var(--ivory); }
 .ra-flag h2 { margin: 0 0 2.5rem; }
 .ra-row { display: grid; grid-template-columns: 380px 1fr; background: var(--white); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 1.5rem; scroll-margin-top: 80px; }
@@ -303,12 +313,26 @@
       <h2>He passed four interviews and a background check</h2>
       <p>In 2024, the security training company KnowBe4 hired a software engineer. He interviewed well on four video calls, and his background check came back clear. He was a North Korean operative using a stolen American identity. Security software caught him after he was hired.</p>
       <p>Think about the recruiter who has to explain that hire. Then think about the person at a software company who has to prove their product would have caught him. When we mapped that market in 2026, more than 60 vendors claimed they could help.</p>
-      <h3>What can a fraud tool catch, and what will it miss?</h3>
-      <p>The Fraud Compass takes up to 12 of those products and puts each one through the same evaluation. We publish what each does well and where it stops, so both of those people have something to point to.</p>
-      <div class="ra-act">
-        <button class="btn-primary" data-open="fraud" data-who="vendor">Vendors, join the RFI <span aria-hidden="true">→</span></button>
-        <button class="btn-ghost" data-open="fraud" data-who="leader">Send me the 2026 report</button>
-      </div>
+    </div>
+  </div>
+  <div class="ra-pair">
+    <h3>What can a fraud tool catch, and what will it miss?</h3>
+    <p class="ra-lead">Our 2026 report showed how fraud gets into hiring. The Compass picks up there and looks at the products built to stop it.</p>
+    <div class="ra-duo">
+      <article>
+        <h4>The 2026 Candidate Fraud Report</h4>
+        <p class="ra-out">Out now</p>
+        <p>The report is about the problem. It follows fraud through nine stages of hiring, walks through three real cases, and maps the 60-plus vendors in the market.</p>
+        <p>Read it to find where you are exposed, and to settle who on your team owns the response.</p>
+        <div><button class="btn-ghost" data-open="fraud" data-who="leader">Send me the 2026 report</button></div>
+      </article>
+      <article class="next">
+        <h4>The Fraud Category Compass</h4>
+        <p class="ra-out">Coming in Q1</p>
+        <p>The Compass is about the products. Up to 12 vendors go through the same evaluation, and we publish what each one does well and where it stops.</p>
+        <p>Read it when you are choosing a tool, or when a buyer asks how yours compares.</p>
+        <div><button class="btn-primary" data-open="fraud" data-who="vendor">Vendors, join the RFI <span aria-hidden="true">→</span></button></div>
+      </article>
     </div>
   </div>
 </section>
