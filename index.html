@@ -186,6 +186,7 @@ body[data-page="home"] { --accent: var(--cream); --accent-deep: var(--cream-deep
     <span class="kco-rd">
       <a href="/research/">Resources</a>
       <div class="kco-rd-menu">
+        <a href="/research/2027/">2027 research agenda</a>
         <a href="/research/#research">Research</a>
         <a href="/research/#podcasts">Podcasts</a>
         <a href="/research/#hosted">Webinars</a>
@@ -256,6 +257,54 @@ body[data-page="home"] { --accent: var(--cream); --accent-deep: var(--cream-deep
     </div>
   </div>
 </div>
+
+<!-- 2027 RESEARCH AGENDA FEATURE -->
+<style>
+.agenda-home { background: var(--ivory); padding: 4.5rem 2.5rem; }
+.agenda-home-inner { max-width: 1200px; margin: 0 auto; }
+.agenda-home-story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: stretch; }
+.agenda-home h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.05; letter-spacing: -.02em; color: var(--navy); margin: 1rem 0 1.75rem; max-width: 15ch; text-wrap: balance; }
+.agenda-home-story p { font-size: 1.08rem; line-height: 1.7; color: var(--navy); margin-bottom: 1.15rem; max-width: 56ch; }
+.agenda-lead { background: var(--navy); border-radius: var(--r-lg); padding: 2.5rem; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; text-decoration: none; }
+.agenda-lead .ra-face { position: absolute; top: -8%; right: -4%; width: 78%; opacity: .55; }
+.agenda-lead-tag { color: var(--cream); font-size: .9rem; font-weight: 500; margin-bottom: .8rem; position: relative; }
+.agenda-lead-q { font-family: var(--font-display); font-size: clamp(1.6rem, 2.4vw, 2.05rem); line-height: 1.15; letter-spacing: -.01em; color: var(--ivory); margin-bottom: 1.75rem; max-width: 17ch; position: relative; }
+.agenda-lead .btn-cream { align-self: flex-start; position: relative; }
+.agenda-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 2.5rem 0 2rem; }
+.agenda-card { background: var(--white); border-radius: var(--r-lg); padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; justify-content: space-between; text-decoration: none; transition: background .2s; }
+.agenda-card:hover { background: var(--cream); }
+.agenda-card-q { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.22; letter-spacing: -.01em; color: var(--navy); }
+.agenda-card-s { font-size: .875rem; line-height: 1.45; color: var(--slate); }
+.agenda-home a:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+@media (max-width: 900px) { .agenda-home { padding: 2.75rem 1.5rem; } .agenda-home-story { grid-template-columns: 1fr; gap: 2rem; } .agenda-cards { grid-template-columns: 1fr 1fr; } .agenda-lead { min-height: 400px; } }
+@media (max-width: 560px) { .agenda-cards { grid-template-columns: 1fr; } .agenda-lead { padding: 1.75rem; min-height: 420px; } .agenda-lead .ra-face { width: 54%; top: -3%; right: 0; } }
+</style>
+<section class="agenda-home" id="agenda-2027">
+  <div class="agenda-home-inner">
+    <div class="agenda-home-story">
+      <div>
+        <div class="kc-eyebrow">2027 research agenda</div>
+        <h2>He passed four interviews and a background check</h2>
+        <p>In 2024, the security training company KnowBe4 hired a software engineer. He interviewed well on four video calls, and his background check came back clear. He was a North Korean operative using a stolen American identity. Security software caught him after he was hired.</p>
+        <p>Think about the recruiter who has to explain that hire. Then think about the person at a software company who has to prove their product would have caught him. Both need someone independent to look closely at the tools and say what they found.</p>
+        <p>That is what we do. Kyle &amp; Co is a research firm that studies how companies hire and the technology they buy to do it. We are taking on nine questions in 2027, and this is the first.</p>
+      </div>
+      <a class="agenda-lead" href="/research/2027/#fraud" data-study="fraud">
+        <svg class="ra-face" viewBox="0 0 320 340" fill="none" aria-hidden="true"><path d="M150 12C212 22 240 74 240 128c0 22 24 44 31 61 4 9-8 14-19 16 5 9 3 16-6 20 8 6 6 16-4 20 2 22-10 38-36 35-28-3-40 20-46 58" stroke="#F7F1EA" stroke-width="3" stroke-linecap="round"/><path d="M182 4c62 10 90 62 90 116 0 22 24 44 31 61 4 9-8 14-19 16 5 9 3 16-6 20 8 6 6 16-4 20 2 22-10 38-36 35-28-3-40 20-46 58" stroke="#9D92AD" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 11"/><circle cx="196" cy="140" r="6" fill="#F7F1EA"/><circle cx="228" cy="132" r="6" fill="#9D92AD"/></svg>
+        <div class="agenda-lead-tag">The Fraud Compass, Q1</div>
+        <div class="agenda-lead-q">What can a fraud tool catch, and what will it miss?</div>
+        <span class="btn-cream">See the Fraud Compass <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+    <div class="agenda-cards">
+      <a class="agenda-card" href="/research/2027/#hourly" data-study="hourly"><span class="agenda-card-q">What would hourly workers say about how you hire?</span><span class="agenda-card-s">State of Hourly &amp; Frontline Hiring, Q1</span></a>
+      <a class="agenda-card" href="/research/2027/#momentum" data-study="momentum"><span class="agenda-card-q">Why is the AI pilot still a pilot?</span><span class="agenda-card-s">AI Momentum Model refresh, Q2</span></a>
+      <a class="agenda-card" href="/research/2027/#yearbook" data-study="yearbook"><span class="agenda-card-q">What did talent teams get done this year?</span><span class="agenda-card-s">Talent Transformation Yearbook, Q3</span></a>
+      <a class="agenda-card" href="/research/2027/#ai-in-hr" data-study="ai-in-hr"><span class="agenda-card-q">Whose job changes when HR buys AI?</span><span class="agenda-card-s">State of AI in HR, Q4</span></a>
+    </div>
+    <a class="btn-ghost" href="/research/2027/">See all nine questions</a>
+  </div>
+</section>
 
 <section class="diffs">
   <div class="diffs-inner">
