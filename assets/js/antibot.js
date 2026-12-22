@@ -3,14 +3,14 @@
    1) Honeypot: a hidden "website" field bots fill and humans never see.
    2) Time-trap: block submits that happen under 2.5s after the first field focus.
    Guards at document capture so it runs before inline/React submit handlers.
-   Only touches forms whose action points at mailerlite.com. */
+   Only touches signup forms: action points at mailerlite.com or /api/subscribe.php. */
 (function () {
   var MIN_MS = 2500;
   var HP = 'website';
 
   function isML(f) {
     var a = f && f.getAttribute && f.getAttribute('action');
-    return !!a && /mailerlite\.com/i.test(a);
+    return !!a && /mailerlite\.com|\/api\/subscribe\.php/i.test(a);
   }
 
   // Inject the honeypot for plain-HTML forms. React forms carry it in their

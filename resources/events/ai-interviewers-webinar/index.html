@@ -159,7 +159,7 @@ html { scroll-behavior: smooth; }
         <p class="wb-when">Thursday, February 18, 2027<br>10am PT / 1pm ET</p>
         <!-- MailerLite form: AI Interviewers Webinar Registration (Feb 18 2027), group 207224880445260897 -->
         <form class="wb-form" id="regForm"
-              action="https://assets.mailerlite.com/jsonp/1555935/forms/207224885322187952/subscribe"
+              action="/api/subscribe.php?f=webinar-ai-interviewers"
               method="post" target="reg_sink">
           <label>First name<input type="text" name="fields[name]" required autocomplete="given-name"></label>
           <label>Last name<input type="text" name="fields[last_name]" required autocomplete="family-name"></label>
@@ -268,7 +268,7 @@ html { scroll-behavior: smooth; }
       <h3 class="kc-modal-title">Let's talk about <em>your work.</em></h3>
       <p class="kc-modal-sub">Tell us where you're starting from. Kyle &amp; Co typically responds within two business days.</p>
       <iframe name="ml-kco-c-frame" style="display:none;"></iframe>
-      <form action="https://assets.mailerlite.com/jsonp/1555935/forms/185371122148050837/subscribe" method="post" target="ml-kco-c-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
+      <form action="/api/subscribe.php?f=inquiry" method="post" target="ml-kco-c-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;">
           <input required type="text" name="fields[name]" placeholder="First name" aria-label="First name" class="kc-input">
           <input required type="text" name="fields[last_name]" placeholder="Last name" aria-label="Last name" class="kc-input">
@@ -326,6 +326,6 @@ html { scroll-behavior: smooth; }
   });
 })();
 </script>
-<script src="/assets/js/antibot.js" defer></script>
+<script src="/assets/js/antibot.js?v=2" defer></script>
 </body>
 </html>

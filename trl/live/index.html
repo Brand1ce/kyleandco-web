@@ -194,7 +194,7 @@ h1 b{font-weight:900;color:var(--magenta)}
       <iframe name="trl_replay_sink" class="sink" tabindex="-1" aria-hidden="true" title="replay signup"></iframe>
 
       <form class="f" id="replayForm"
-            action="https://assets.mailerlite.com/jsonp/1555935/forms/200051788948178271/subscribe"
+            action="/api/subscribe.php?f=trl"
             method="post" target="trl_replay_sink">
         <input type="text" name="fields[name]" placeholder="First name" required autocomplete="given-name" aria-label="First name">
         <input type="email" name="fields[email]" placeholder="Work email" required autocomplete="email" aria-label="Work email">
@@ -239,6 +239,6 @@ h1 b{font-weight:900;color:var(--magenta)}
 })();
 </script>
 
-<script src="/assets/js/antibot.js" defer></script>
+<script src="/assets/js/antibot.js?v=2" defer></script>
 </body>
 </html>
