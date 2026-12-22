@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Staged preview: 2027 research agenda</title>
+<link rel="stylesheet" href="/assets/site.css?v=20261106">
+<script defer src="/assets/site.js"></script>
+<style>html{color-scheme:light}.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;background:var(--white);border-radius:999px;padding:.6rem 1.2rem;box-shadow:var(--shadow-lg);font-size:.875rem;color:var(--slate);white-space:nowrap}.site-footer{padding-bottom:6rem}</style>
+<style>
+/* 2027 RESEARCH AGENDA */
+.ra section { padding: 5rem 2.5rem; }
+.ra-in { max-width: 1200px; margin: 0 auto; }
+.ra h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.08; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
+.ra p { font-size: 1.05rem; line-height: 1.7; color: var(--navy); max-width: 60ch; }
+.ra p + p { margin-top: 1rem; }
+.ra-act { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
+.ra a:focus-visible, .ra button:focus-visible, .ra-panel :focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+
+.ra .ra-hero { background: var(--ivory); padding: 7.5rem 2.5rem 5rem; }
+.ra-hero .ra-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; }
+.ra-hero h1 { font-family: var(--font-display); font-weight: 600; font-variation-settings: "SOFT" 50, "WONK" 0; font-size: clamp(2.5rem, 4.6vw, 4.1rem); line-height: 1; letter-spacing: -.022em; color: var(--navy); margin: 1.1rem 0 1.75rem; text-wrap: balance; }
+.ra-hero .ra-year { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.01em; color: var(--lilac-900); }
+.ra-index { background: var(--navy); border-radius: var(--r-lg); padding: 1.25rem 2rem; list-style: none; }
+.ra-index a { display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline; padding: .8rem 0; color: var(--ivory); text-decoration: none; font-family: var(--font-display); font-size: 1.08rem; line-height: 1.3; }
+.ra-index li + li { border-top: 1px solid rgba(247,241,234,.14); }
+.ra-index a:hover { color: var(--cream); }
+.ra-index span { font-weight: 600; font-size: 1.3rem; color: var(--cream); flex: none; }
+
+.ra-fraud { background: var(--white); }
+.ra-fraud .ra-in { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
+.ra-fraud h2 { margin: 1rem 0 1.5rem; }
+.ra-fraud h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.2; letter-spacing: -.01em; color: var(--navy); margin: 1.75rem 0 .75rem; }
+.ra-art { background: var(--navy); border-radius: var(--r-lg); padding: 1.75rem 2rem 1.25rem; color: var(--ivory); }
+.ra-art svg { display: block; width: 100%; max-width: 400px; margin: 0 auto; stroke-linecap: round; stroke-linejoin: round; }
+.ra-art .grid { stroke: var(--sky); stroke-width: .8; stroke-dasharray: 1.5 7; opacity: .3; }
+.ra-art .real { stroke: var(--white); stroke-width: 2.6; }
+.ra-art .fake { stroke: var(--lilac); stroke-width: 2.6; stroke-dasharray: 4 5; }
+.ra-art .odd { stroke: var(--cream); stroke-width: 4; }
+.ra-art .slip { transform: translate(34px, 10px); }
+.ra-art .heads { transform: translateX(-26px); }
+.ra-art .tails { transform: translateX(34px); }
+.ra-art .tick circle { fill: var(--cream); }
+.ra-art .tick path { stroke: var(--navy); stroke-width: 2.6; }
+.ra-art .scan { stroke: var(--sky); stroke-width: 2; opacity: 0; }
+.ra-art .dots circle { fill: var(--lilac); opacity: .55; }
+.ra-art .dots .new { fill: var(--cream); opacity: 1; }
+.ra-art .scene { visibility: hidden; }
+.ra-art .scene.on { visibility: visible; }
+.ra-says { display: grid; margin: 1.25rem 0; }
+.ra .ra-says p { grid-area: 1/1; margin: 0; font-size: 1.1rem; line-height: 1.5; color: var(--ivory); visibility: hidden; }
+.ra .ra-says .on { visibility: visible; }
+.ra-figs { display: grid; grid-template-columns: .7fr 1fr 1.25fr 1fr; border-top: 1px solid rgba(247,241,234,.2); }
+.ra-figs button { border: 0; border-top: 4px solid transparent; margin-top: -1px; background: none; padding: .8rem 0 .6rem; min-height: 44px; text-align: left; font: 600 clamp(1.5rem, 2.3vw, 2rem)/1.1 var(--font-display); letter-spacing: -.02em; white-space: nowrap; color: var(--lilac-400); cursor: pointer; }
+.ra-figs button:hover { color: var(--ivory); }
+.ra-figs [aria-pressed=true] { color: var(--cream); border-top-color: var(--cream); }
+.ra .ra-src { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0; font-size: .95rem; color: var(--ivory); }
+.ra-src a { color: inherit; }
+.ra-src button { border: 0; background: none; font: 500 .95rem var(--font-body); color: var(--ivory); min-height: 44px; min-width: 44px; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .ra-art .on .slip { animation: ra-slip 1.6s 3.4s cubic-bezier(.6,0,.2,1) backwards; }
+  .ra-art .on .tick { transform-box: fill-box; transform-origin: center; animation: ra-pop .4s calc(.7s + var(--i) * .6s) backwards; }
+  .ra-art .on .scan { animation: ra-scan 3s .2s ease-in-out; }
+  .ra-art .on .heads { animation: ra-heads 4.2s ease-in-out; }
+  .ra-art .on .tails { animation: ra-tails 4.2s ease-in-out; }
+  .ra-art .on .odd { animation: ra-odd 1.1s 1.4s ease-in-out 3 alternate backwards; }
+  .ra-art .on.dots circle { animation: ra-dot .35s calc(var(--i) * 40ms) backwards; }
+  .ra-says .on { animation: ra-fade .5s; }
+}
+@keyframes ra-slip { from { transform: none; opacity: 0; } }
+@keyframes ra-pop { from { transform: scale(0); } }
+@keyframes ra-scan { 0% { transform: translateY(-100px); opacity: 0; } 10%, 90% { opacity: 1; } 100% { transform: translateY(105px); opacity: 0; } }
+@keyframes ra-heads { 0%, 50% { transform: none; } 12.5%, 37.5%, 62.5%, 75% { transform: scaleX(0); } 25% { transform: scaleX(0); } }
+@keyframes ra-tails { 0%, 12.5%, 37.5%, 50%, 62.5% { transform: scaleX(0); } 25%, 75% { transform: none; } }
+@keyframes ra-odd { from { stroke: var(--white); stroke-dasharray: 4 0; } }
+@keyframes ra-dot { from { opacity: 0; } }
+@keyframes ra-fade { from { opacity: 0; } }
+
+.ra-flag { background: var(--ivory); }
+.ra-flag h2 { margin: 0 0 2.5rem; }
+.ra-row { display: grid; grid-template-columns: 380px 1fr; background: var(--white); border-radius: var(--r-lg); overflow: hidden; margin-bottom: 1.5rem; scroll-margin-top: 80px; }
+.ra-vis { min-height: 430px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.ra-vis ul { list-style: none; margin: 0; padding: 0; }
+.ra-vis strong { font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--navy); }
+.ra-vis .paper { background: #fffdf8; box-shadow: 0 10px 24px rgba(39,55,82,.16); }
+.ra-fly { background: var(--cream-deep); }
+.ra-fly .paper { width: 290px; padding-top: 2.2rem; text-align: center; transform: rotate(-2deg); }
+.ra-fly strong { display: block; font-size: 3.3rem; line-height: .95; }
+.ra-fly small { display: block; margin: .9rem 0 1.6rem; font-size: 1.15rem; }
+.ra-fly ul { display: flex; height: 148px; border-top: 2px dashed #b9b2c4; }
+.ra-fly li { flex: 1; display: flex; align-items: center; justify-content: center; border-left: 2px dashed #b9b2c4; background: #fffdf8; transform-origin: top; }
+.ra-fly li:first-child { border: 0; }
+.ra-fly li span { writing-mode: vertical-rl; font-size: .95rem; line-height: 1.15; max-height: 136px; }
+.ra-fly li:nth-child(2), .ra-fly li:nth-child(5) { border: 0; box-shadow: 0 6px 12px rgba(39,55,82,.2); }
+.ra-fly li:nth-child(2) { transform: translate(-8px,86px) rotate(-16deg); }
+.ra-fly li:nth-child(5) { transform: translate(10px,70px) rotate(13deg); }
+.ra-nine { background: var(--navy); padding: 14px; }
+.ra-nine ul { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); grid-auto-rows: 1fr; gap: 8px; flex: 1; width: 100%; }
+.ra-nine li { display: flex; flex-direction: column; background: var(--ivory); border-radius: 8px; overflow: hidden; }
+.ra-nine img { height: 82px; width: 100%; object-fit: contain; object-position: bottom; padding: 7px 5px 0; margin-top: auto; }
+.ra-nine span { display: grid; place-items: center; min-height: 2.7em; padding: .15rem .25rem; background: var(--white); font-size: .875rem; font-weight: 500; line-height: 1.15; text-align: center; color: var(--navy); }
+.ra-nine strong { color: var(--ivory); font-size: 1.45rem; padding: 14px 0 4px; }
+.ra-cover { background: #dcdbe6; }
+.ra-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ra-job { background: #cfdff2; }
+.ra-job .paper { width: calc(100% - 48px); padding: 1.6rem 1.5rem 1.2rem; }
+.ra-job strong { font-size: 1.8rem; }
+.ra-job ul { margin-top: .9rem; }
+.ra-job li { border-top: 1px solid #dfe5ee; padding: .65rem 0; font-size: 1.05rem; line-height: 1.35; color: var(--navy); }
+.ra-job del { display: block; width: max-content; max-width: 100%; color: #636c7d; text-decoration: none; background: linear-gradient(#a33a2a,#a33a2a) 0 55%/100% 2px no-repeat; }
+.ra-job ins { display: block; font: italic 600 1.15rem/1.25 var(--font-display); color: #a33a2a; text-decoration: none; }
+/* each visual plays once when it scrolls into view; without JS or with reduced motion it shows its finished state */
+.ra-play * { animation-play-state: paused !important; }
+.ra-play.go * { animation-play-state: running !important; }
+.ra-play.ra-fly li:nth-child(2) { animation: ra-tear .7s .8s ease-in backwards; }
+.ra-play.ra-fly li:nth-child(5) { animation: ra-tear .7s 1.9s ease-in backwards; }
+.ra-play.ra-nine li { animation: ra-lit .85s calc(.3s + var(--i) * .44s); }
+.ra-play.ra-cover img { animation: ra-zoom 2.4s ease-out backwards; }
+.ra-play.ra-job del { animation: ra-strike .5s calc(.5s + var(--i, 0) * 1.3s) backwards; }
+.ra-play.ra-job ins { animation: ra-fade .5s calc(1s + var(--i, 0) * 1.3s) backwards; }
+@keyframes ra-tear { from { transform: none; box-shadow: none; } }
+@keyframes ra-lit { 40% { background: var(--sky); transform: scale(1.06); } }
+@keyframes ra-zoom { from { transform: scale(1.15); } }
+@keyframes ra-strike { from { background-size: 0 2px; } }
+.ra-txt { padding: 2.5rem 2.75rem; align-self: center; }
+.ra-txt h3, .ra-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.01em; color: var(--navy); margin: .85rem 0 1rem; }
+.ra-when { display: flex; align-items: center; gap: 1rem; font-size: 1rem; line-height: 1.4; color: var(--navy); }
+.ra-when > b { font-family: var(--font-display); font-weight: 600; font-size: 3.5rem; line-height: 1; letter-spacing: -.03em; color: var(--lilac-900); flex: none; }
+.ra-when strong { display: block; font-size: 1.2rem; font-weight: 500; line-height: 1.25; }
+.ra-txt p { font-size: 1rem; }
+
+.ra-more { background: var(--white); }
+.ra-more h2 { margin: 0 0 1rem; max-width: 24ch; }
+.ra-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 2.25rem 0 2rem; }
+.ra-card { border-radius: var(--r-lg); padding: 2rem 2.25rem; display: flex; flex-direction: column; align-items: flex-start; scroll-margin-top: 80px; }
+.ra-card h3 { font-weight: 400; font-size: 1.5rem; flex: 1; margin-bottom: 1.5rem; }
+.ra-close { background: var(--ivory); }
+.ra-close .ra-in { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.ra-close h2 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
+.ra-close h2 + p { margin: 1.4rem 0 2.2rem; }
+.ra-close h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; letter-spacing: -.01em; color: var(--navy); margin-bottom: .7rem; }
+.ra-close h3 + p { margin: 0; }
+
+/* study panel */
+.ra-panel { border: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(580px, 100vw); max-width: none; background: var(--ivory); color: var(--navy); padding: 0; overflow-y: auto; }
+.ra-panel::backdrop { background: rgba(23,35,57,.55); }
+.ra-panel-in { padding: 3rem 2.75rem; }
+.ra-panel h2 { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; margin: .8rem 0 1.1rem; padding-right: 1rem; }
+.ra-panel p { font-size: 1rem; line-height: 1.65; }
+.ra-panel p + p { margin-top: .9rem; }
+.ra-x { position: absolute; top: .9rem; right: 1.1rem; width: 44px; height: 44px; border: 0; background: none; font-size: 1.2rem; color: var(--navy); cursor: pointer; }
+.ra-pick { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; background: var(--lilac-200); padding: .35rem; border-radius: var(--r-pill); margin: 1.75rem 0 1.5rem; }
+.ra-pick button { border: 0; background: none; font: 500 .95rem var(--font-body); color: var(--navy); min-height: 44px; border-radius: var(--r-pill); cursor: pointer; }
+.ra-pick button[aria-pressed=true] { background: var(--navy); color: var(--ivory); }
+.ra-form { background: var(--white); border-radius: var(--r-lg); padding: 1.75rem; margin-top: 1.5rem; }
+.ra-form h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin-bottom: 1.1rem; }
+.ra-form label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .9rem; }
+.ra-form input, .ra-form textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem .9rem; border: 1px solid #9684A4; border-radius: 8px; font: 400 1rem var(--font-body); color: var(--navy); background: var(--white); }
+.ra-form .btn-primary { margin-top: .35rem; }
+.ra-extra { margin-top: 1.25rem; }
+
+@media (max-width: 900px) {
+  .ra section { padding: 3rem 1.5rem; }
+  .ra .ra-hero { padding: 6rem 1.5rem 3rem; }
+  .ra-hero .ra-in, .ra-fraud .ra-in, .ra-close .ra-in { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
+  .ra-art { padding: 1.25rem 1.4rem .75rem; }
+  .ra-art svg { max-width: 300px; }
+  .ra-row, .ra-grid { grid-template-columns: minmax(0,1fr); }
+  .ra-txt { padding: 1.75rem 1.5rem 2rem; }
+  .ra-index { padding: .75rem 1.4rem; }
+  .ra-panel-in { padding: 3rem 1.4rem 5rem; }
+}
+</style>
+</head>
+<body data-page="research">
+
+<nav class="topbar">
+  <a href="/" class="topbar-brand">
+    <img src="/assets/img/logo-primary.svg" alt="Kyle &amp; Co">
+  </a>
+  <div class="topbar-nav">
+    <a href="/">Home</a>
+    <span class="kco-rd">
+      <a href="/research/" class="active">Resources</a>
+      <div class="kco-rd-menu">
+        <a href="/research/#research">Research</a>
+        <a href="#studies">2027 research agenda</a>
+        <a href="/research/#podcasts">Podcasts</a>
+        <a href="/research/#hosted">Webinars</a>
+        <a href="/research/#appearances">Appearances</a>
+      </div>
+    </span>
+    <a href="/vendors/">For Vendors</a>
+    <a href="/aicouncil">AI Council</a>
+    <a href="/blog">Blog</a>
+    
+  </div>
+  <a href="#" onclick="event.preventDefault();document.getElementById('kco-modal').classList.add('open')" class="topbar-cta">Book a discovery call</a>
+</nav>
+<div class="persona-band research"></div>
+
+<main class="ra">
+<section class="ra-hero">
+  <div class="ra-in">
+    <div>
+      <p class="ra-year">The 2027 research agenda</p>
+      <h1>Nine hard questions about hiring, and the year we answer them</h1>
+      <p>A CEO asks why the AI pilot is still a pilot. A store manager asks why the new hire stopped showing up. A buyer asks how your product differs from the sixty others that say the same thing.</p>
+      <p>Someone has to answer, and we want that person to have evidence. Kyle &amp; Co is an independent research firm. We survey thousands of HR and talent leaders, look closely at the technology they are sold, and publish what we find.</p>
+      <div class="ra-act">
+        <a href="#studies" class="btn-primary">Explore the research <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <ul class="ra-index" aria-label="The nine questions, by quarter">
+      <li><a href="#fraud">What can a fraud tool catch, and what will it miss? <span>Q1</span></a></li>
+      <li><a href="#hourly">What would hourly workers say about how you hire? <span>Q1</span></a></li>
+      <li><a href="#momentum">Why is the AI pilot still a pilot? <span>Q2</span></a></li>
+      <li><a href="#assessments">What can a test tell you about a person? <span>Q2</span></a></li>
+      <li><a href="#hourly-compass">Which tools hold up when you hire by the hundreds? <span>Q2</span></a></li>
+      <li><a href="#yearbook">What did talent teams get done this year? <span>Q3</span></a></li>
+      <li><a href="#ats">What should you expect from the system you work in all day? <span>Q3</span></a></li>
+      <li><a href="#sourcing">Who is your search leaving out? <span>Q3</span></a></li>
+      <li><a href="#ai-in-hr">Whose job changes when HR buys AI? <span>Q4</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ra-fraud" id="studies">
+  <div class="ra-in">
+    <div class="ra-art" id="ra-art" role="group" aria-label="Four figures from our 2026 candidate fraud report">
+      <svg viewBox="-132 -120 264 240" fill="none" aria-hidden="true">
+        <defs><g id="ra-face"><path d="M -34,-96 C 4,-104 40,-80 44,-44 C 45,-33 41,-28 47,-22 C 56,-14 56,-8 45,-5 C 41,2 45,9 34,13 C 40,22 30,30 16,30 C 16,40 14,52 18,64 C 12,84 -8,98 -34,100"/><circle cx="-2" cy="-40" r="3"/></g></defs>
+        <path class="grid" d="M-120,-90H120M-120,-76H120M-120,-62H120M-120,-48H120M-120,-34H120M-120,-20H120M-120,-6H120M-120,8H120M-120,22H120M-120,36H120M-120,50H120M-120,64H120M-120,78H120M-120,92H120"/>
+        <g class="scene on"><g transform="translate(18,0)"><g class="fake slip"><use href="#ra-face"/></g><g class="real"><use href="#ra-face"/></g></g><g class="tick" style="--i:0"><circle cx="-92" cy="-66" r="13"/><path d="M-98,-66l4,5l8,-10"/></g><g class="tick" style="--i:1"><circle cx="-92" cy="-24" r="13"/><path d="M-98,-24l4,5l8,-10"/></g><g class="tick" style="--i:2"><circle cx="-92" cy="18" r="13"/><path d="M-98,18l4,5l8,-10"/></g><g class="tick" style="--i:3"><circle cx="-92" cy="60" r="13"/><path d="M-98,60l4,5l8,-10"/></g><path class="scan" d="M-120,0H120"/></g>
+        <g class="scene"><g class="real heads"><use href="#ra-face"/></g><g class="fake tails"><use href="#ra-face"/></g></g>
+        <g class="scene"><g transform="translate(-62,-58) scale(.46)"><g class="real"><use href="#ra-face"/></g></g><g transform="translate(66,-58) scale(.46)"><g class="real"><use href="#ra-face"/></g></g><g transform="translate(-62,58) scale(.46)"><g class="real"><use href="#ra-face"/></g></g><g transform="translate(66,58) scale(.46)"><g class="fake odd"><use href="#ra-face"/></g></g></g>
+        <g class="scene dots"><circle class="new" style="--i:0" cx="-108" cy="-62" r="7.5"/><circle class="new" style="--i:1" cx="-84" cy="-62" r="7.5"/><circle class="new" style="--i:2" cx="-60" cy="-62" r="7.5"/><circle class="new" style="--i:3" cx="-36" cy="-62" r="7.5"/><circle class="new" style="--i:4" cx="-12" cy="-62" r="7.5"/><circle class="new" style="--i:5" cx="12" cy="-62" r="7.5"/><circle class="new" style="--i:6" cx="36" cy="-62" r="7.5"/><circle class="new" style="--i:7" cx="60" cy="-62" r="7.5"/><circle class="new" style="--i:8" cx="84" cy="-62" r="7.5"/><circle class="new" style="--i:9" cx="108" cy="-62" r="7.5"/><circle class="new" style="--i:10" cx="-108" cy="-38" r="7.5"/><circle class="new" style="--i:11" cx="-84" cy="-38" r="7.5"/><circle class="new" style="--i:12" cx="-60" cy="-38" r="7.5"/><circle class="new" style="--i:13" cx="-36" cy="-38" r="7.5"/><circle class="new" style="--i:14" cx="-12" cy="-38" r="7.5"/><circle style="--i:15" cx="12" cy="-38" r="7.5"/><circle style="--i:16" cx="36" cy="-38" r="7.5"/><circle style="--i:17" cx="60" cy="-38" r="7.5"/><circle style="--i:18" cx="84" cy="-38" r="7.5"/><circle style="--i:19" cx="108" cy="-38" r="7.5"/><circle style="--i:20" cx="-108" cy="-14" r="7.5"/><circle style="--i:21" cx="-84" cy="-14" r="7.5"/><circle style="--i:22" cx="-60" cy="-14" r="7.5"/><circle style="--i:23" cx="-36" cy="-14" r="7.5"/><circle style="--i:24" cx="-12" cy="-14" r="7.5"/><circle style="--i:25" cx="12" cy="-14" r="7.5"/><circle style="--i:26" cx="36" cy="-14" r="7.5"/><circle style="--i:27" cx="60" cy="-14" r="7.5"/><circle style="--i:28" cx="84" cy="-14" r="7.5"/><circle style="--i:29" cx="108" cy="-14" r="7.5"/><circle style="--i:30" cx="-108" cy="10" r="7.5"/><circle style="--i:31" cx="-84" cy="10" r="7.5"/><circle style="--i:32" cx="-60" cy="10" r="7.5"/><circle style="--i:33" cx="-36" cy="10" r="7.5"/><circle style="--i:34" cx="-12" cy="10" r="7.5"/><circle style="--i:35" cx="12" cy="10" r="7.5"/><circle style="--i:36" cx="36" cy="10" r="7.5"/><circle style="--i:37" cx="60" cy="10" r="7.5"/><circle style="--i:38" cx="84" cy="10" r="7.5"/><circle style="--i:39" cx="108" cy="10" r="7.5"/><circle style="--i:40" cx="-108" cy="34" r="7.5"/><circle style="--i:41" cx="-84" cy="34" r="7.5"/><circle style="--i:42" cx="-60" cy="34" r="7.5"/><circle style="--i:43" cx="-36" cy="34" r="7.5"/><circle style="--i:44" cx="-12" cy="34" r="7.5"/><circle style="--i:45" cx="12" cy="34" r="7.5"/><circle style="--i:46" cx="36" cy="34" r="7.5"/><circle style="--i:47" cx="60" cy="34" r="7.5"/><circle style="--i:48" cx="84" cy="34" r="7.5"/><circle style="--i:49" cx="108" cy="34" r="7.5"/><circle style="--i:50" cx="-108" cy="58" r="7.5"/><circle style="--i:51" cx="-84" cy="58" r="7.5"/><circle style="--i:52" cx="-60" cy="58" r="7.5"/><circle style="--i:53" cx="-36" cy="58" r="7.5"/><circle style="--i:54" cx="-12" cy="58" r="7.5"/><circle style="--i:55" cx="12" cy="58" r="7.5"/><circle style="--i:56" cx="36" cy="58" r="7.5"/><circle style="--i:57" cx="60" cy="58" r="7.5"/><circle style="--i:58" cx="84" cy="58" r="7.5"/><circle style="--i:59" cx="108" cy="58" r="7.5"/></g>
+      </svg>
+      <div class="ra-says">
+        <p class="on">He passed four video interviews at KnowBe4. Security software caught him after he was hired.</p>
+        <p>People spot a deepfake about half the time. A recruiter judging by eye is flipping a coin.</p>
+        <p>One in four candidate profiles could be fake by 2028, according to Gartner.</p>
+        <p>More than 60 vendors claim they can help. At least 15 launched or rebuilt their product between mid-2025 and early 2026.</p>
+      </div>
+      <div class="ra-figs">
+        <button type="button" aria-pressed="true" aria-label="4 interviews passed">4</button>
+        <button type="button" aria-pressed="false" aria-label="50%, the odds of spotting a deepfake">50%</button>
+        <button type="button" aria-pressed="false" aria-label="1 in 4 profiles could be fake">1 in 4</button>
+        <button type="button" aria-pressed="false" aria-label="60+ vendors">60+</button>
+      </div>
+      <p class="ra-src"><a href="/candidatefraud/">From our 2026 candidate fraud report</a><button type="button" id="ra-pause" hidden>Pause</button></p>
+    </div>
+    <div>
+      <div class="ra-when"><b>Q1</b><span><strong>The Fraud Category Compass</strong>First up, and open to vendors</span></div>
+      <h2>He passed four interviews and a background check</h2>
+      <p>In 2024, the security training company KnowBe4 hired a software engineer. He interviewed well on four video calls, and his background check came back clear. He was a North Korean operative using a stolen American identity. Security software caught him after he was hired.</p>
+      <p>Think about the recruiter who has to explain that hire. Then think about the person at a software company who has to prove their product would have caught him. When we mapped that market in 2026, more than 60 vendors claimed they could help.</p>
+      <h3>What can a fraud tool catch, and what will it miss?</h3>
+      <p>The Fraud Compass takes up to 12 of those products and puts each one through the same evaluation. We publish what each does well and where it stops, so both of those people have something to point to.</p>
+      <div class="ra-act">
+        <button class="btn-primary" data-open="fraud" data-who="vendor">Join the RFI <span aria-hidden="true">→</span></button>
+        <button class="btn-ghost" data-open="fraud" data-who="leader">Send me the report</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ra-flag">
+  <div class="ra-in">
+    <h2>Four big studies, one question a quarter</h2>
+
+    <article class="ra-row">
+      <div class="ra-vis ra-fly" data-play><div class="paper"><strong>Help wanted</strong><small>Apply inside</small><ul aria-label="Questions on the tear-off tabs"><li><span>What does it pay?</span></li><li><span>Which shifts?</span></li><li><span>Did you get my application?</span></li><li><span>Who do I call?</span></li><li><span>When do I start?</span></li><li><span>Is it still open?</span></li></ul></div></div>
+      <div class="ra-txt">
+        <div class="ra-when"><b>Q1</b><span><strong>State of Hourly &amp; Frontline Hiring</strong>Led by Matt Charney</span></div>
+        <h3>What would hourly workers say about how you hire?</h3>
+        <div data-story="hourly"><p>About 80 million Americans are paid by the hour, according to the Bureau of Labor Statistics. That is more than half of everyone on a payroll. We plan to ask them and the companies hiring them the same questions, then put the answers side by side. The gaps will show where a good worker gives up on an application, or on a job in its first month.</p></div>
+        <div class="ra-act"><button class="btn-primary" data-open="hourly">See the study</button></div>
+      </div>
+    </article>
+
+    <article class="ra-row">
+      <div class="ra-vis ra-nine" data-play><ul><li style="--i:0"><img src="/assets/img/archetypes/small/parked-explorer.webp" alt="" loading="lazy"><span>Parked Explorer</span></li><li style="--i:1"><img src="/assets/img/archetypes/small/reluctant-operator.webp" alt="" loading="lazy"><span>Reluctant Operator</span></li><li style="--i:2"><img src="/assets/img/archetypes/small/compliance-checker.webp" alt="" loading="lazy"><span>Compliance Checker</span></li><li style="--i:3"><img src="/assets/img/archetypes/small/scrappy-experimenter.webp" alt="" loading="lazy"><span>Scrappy Experimenter</span></li><li style="--i:4"><img src="/assets/img/archetypes/small/automation-chaser.webp" alt="" loading="lazy"><span>Automation Chaser</span></li><li style="--i:5"><img src="/assets/img/archetypes/small/over-invested-gambler.webp" alt="" loading="lazy"><span>Over-Invested Gambler</span></li><li style="--i:6"><img src="/assets/img/archetypes/small/starved-operator.webp" alt="" loading="lazy"><span>Starved Operator</span></li><li style="--i:7"><img src="/assets/img/archetypes/small/visionary-builder.webp" alt="" loading="lazy"><span>Visionary Builder</span></li><li style="--i:8"><img src="/assets/img/archetypes/small/ai-orchestrator.webp" alt="" loading="lazy"><span>AI Orchestrator</span></li></ul><strong>Which one is your team?</strong></div>
+      <div class="ra-txt">
+        <div class="ra-when"><b>Q2</b><span><strong>AI Momentum Model refresh</strong>Led by Kyle Lagunas</span></div>
+        <h3>Why is the AI pilot still a pilot?</h3>
+        <div data-story="momentum"><p>Our first model found nine patterns in how HR teams take on AI. We gave them names, like the Parked Explorer, the Scrappy Experimenter and the Starved Operator. You may recognize the team you work on, or the customer you are trying to help. This year we go back to find out what gets a team moving again.</p></div>
+        <div class="ra-act"><button class="btn-primary" data-open="momentum">See the study</button></div>
+      </div>
+    </article>
+
+    <article class="ra-row">
+      <div class="ra-vis ra-cover" data-play><img src="/assets/img/research-06-talent-class-2026-light.webp" alt="Cover of the 2026 Talent Transformation Yearbook" loading="lazy"></div>
+      <div class="ra-txt">
+        <div class="ra-when"><b>Q3</b><span><strong>Talent Transformation Yearbook</strong>Led by Kyle Lagunas</span></div>
+        <h3>What did talent teams get done this year?</h3>
+        <div data-story="yearbook"><p>The loudest forecast of 2026 said AI could eliminate as much as half of HR staffing. We asked 500 HR and talent leaders what happened. 58% had grown their teams, and 20% had cut them. In 2027 we will grade the predictions again and recognize the teams that did the work.</p></div>
+        <div class="ra-act"><button class="btn-primary" data-open="yearbook">See the study</button></div>
+      </div>
+    </article>
+
+    <article class="ra-row">
+      <div class="ra-vis ra-job" data-play><div class="paper"><strong>Recruiter</strong><ul><li><del>Read every resume</del><ins>Check the ones AI ranked</ins></li><li style="--i:1"><del>Schedule interviews</del><ins>Step in when scheduling fails</ins></li><li>Know the hiring manager</li><li style="--i:2"><ins>Explain how the AI decided</ins></li></ul></div></div>
+      <div class="ra-txt">
+        <div class="ra-when"><b>Q4</b><span><strong>State of AI in HR</strong>Led by Kyle Lagunas and Matt Charney</span></div>
+        <h3>Whose job changes when HR buys AI?</h3>
+        <div data-story="ai-in-hr"><p>Every AI purchase lands on somebody’s desk. We will look at what HR teams are buying, what they are using, and which skills and roles look different afterward.</p></div>
+        <div class="ra-act"><button class="btn-primary" data-open="ai-in-hr">See the study</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="ra-more">
+  <div class="ra-in">
+    <h2>Coming later in 2027: Category Compass</h2>
+    <p>A Category Compass is our evaluation of one type of hiring technology. Up to 12 vendors take part, and every product faces the same criteria. These four follow Fraud.</p>
+    <div class="ra-grid">
+      <div class="ra-card" style="background:#f6f5f8"><div class="ra-when"><b>Q2</b><span><strong>Assessments Compass</strong>Led by Kyle Lagunas</span></div><h3>What can a test tell you about a person?</h3><button class="btn-link" data-open="assessments">Tell me when it opens</button></div>
+      <div class="ra-card" style="background:#f4f7fb"><div class="ra-when"><b>Q2</b><span><strong>Hourly Compass</strong>Led by Matt Charney</span></div><h3>Which tools hold up when you hire by the hundreds?</h3><button class="btn-link" data-open="hourly-compass">Tell me when it opens</button></div>
+      <div class="ra-card" style="background:#faf7f2"><div class="ra-when"><b>Q3</b><span><strong>ATS Compass</strong>Led by Kyle Lagunas and Matt Charney</span></div><h3>What should you expect from the system you work in all day?</h3><button class="btn-link" data-open="ats">Tell me when it opens</button></div>
+      <div class="ra-card" style="background:var(--cream)"><div class="ra-when"><b>Q3</b><span><strong>Sourcing Compass</strong>Led by Matt Charney</span></div><h3>Who is your search leaving out?</h3><button class="btn-link" data-open="sourcing">Tell me when it opens</button></div>
+    </div>
+    <p><a class="btn-link" href="/research/category-compass/">See how a Compass reads</a> &nbsp;Our first one covers AI Interviewers.</p>
+  </div>
+</section>
+
+<section class="ra-close">
+  <div class="ra-in">
+    <div>
+      <h2>None of the nine fit?</h2>
+      <p>You may have a launch coming up, or a message that isn’t landing, and no study here covers it. We work with vendors on those too. Tell us what you are working on, and in 30 minutes we will tell you where we can help.</p>
+      <button class="btn-primary" data-meet="closer">Book a meeting <span aria-hidden="true">→</span></button>
+    </div>
+    <div>
+      <h3>Get advice before you commit</h3>
+      <p>Bring an analyst your positioning, your product plan or your next launch. We will tell you what holds up and what a buyer is going to question.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="ra-panel" id="ra-panel" aria-labelledby="ra-title">
+  <button class="ra-x" type="button" aria-label="Close" data-close>&#x2715;</button>
+  <div class="ra-panel-in">
+    <div class="ra-when" id="ra-when"></div>
+    <h2 id="ra-title"></h2>
+    <div id="ra-context"></div>
+    <div class="ra-pick" id="ra-pick" role="group" aria-label="Which are you?">
+      <button type="button" data-pick="vendor">I’m a vendor</button>
+      <button type="button" data-pick="leader">I’m an HR or TA leader</button>
+    </div>
+    <div id="ra-who"></div>
+    <form class="ra-form" id="ra-form"></form>
+    <p class="ra-extra" id="ra-extra"></p>
+  </div>
+</dialog>
+
+<script id="ra-script">
+(function () {
+  var UNDERWRITE = '<p>Underwriters make this study possible, and the report says so. You can correct a fact. The findings are ours.</p>';
+  var STUDIES = {
+    fraud: { when: ['Q1', 'The Fraud Category Compass', 'First up, and open to vendors'], title: 'What can a fraud tool catch, and what will it miss?',
+      context: '<p>A fake candidate can show up at any point in hiring, from the application to the first months on the job. We are evaluating products that help employers confirm a person is who they say they are.</p>',
+      leader: '<p>You will be able to walk into a demo knowing what to ask, and walk into your security team’s office knowing what your tools leave uncovered.</p>',
+      vendor: '<p>You know what your product does. Here is a chance to have someone outside your company say so. We will ask for a written response with evidence within two weeks, a 60 to 90 minute demo, and hands-on access where you can give it. You check the facts before we publish, then sit down with our analysts to talk through where you stand.</p><p>To be considered, your product needs to be built for recruiting, sold on its own, and available today.</p>', form: 'rfi' },
+    hourly: { when: ['Q1', 'State of Hourly &amp; Frontline Hiring', 'Led by Matt Charney'], title: 'What would hourly workers say about how you hire?', form: 'underwrite',
+      leader: '<p>Find the step where your applicants give up, and hear why from people who apply for jobs like yours.</p>',
+      vendor: '<p>Hear what workers think of applying before you plan your next feature or campaign.</p>' + UNDERWRITE },
+    momentum: { when: ['Q2', 'AI Momentum Model refresh', 'Led by Kyle Lagunas'], title: 'Why is the AI pilot still a pilot?', form: 'underwrite',
+      leader: '<p>Put a name to where your team is stuck, and bring your boss a case for the next step.</p>',
+      vendor: '<p>Tell which customers are ready for your product and which need help first.</p>' + UNDERWRITE,
+      extra: '<a class="btn-link" href="/research/ai-momentum-model/">Read the current AI Momentum Model</a>' },
+    yearbook: { when: ['Q3', 'Talent Transformation Yearbook', 'Led by Kyle Lagunas'], title: 'What did talent teams get done this year?', form: 'underwrite',
+      leader: '<p>Answer the next prediction someone quotes in a budget meeting.</p>',
+      vendor: '<p>See what your customers got done this year, in their own numbers.</p>' + UNDERWRITE,
+      extra: '<a class="btn-link" href="/research/talent-class-of-2026/">See the 2026 Yearbook</a>' },
+    'ai-in-hr': { when: ['Q4', 'State of AI in HR', 'Led by Kyle Lagunas and Matt Charney'], title: 'Whose job changes when HR buys AI?', form: 'underwrite',
+      leader: '<p>Plan for the roles that change before they change.</p>',
+      vendor: '<p>Talk about your product in terms of the job it changes.</p>' + UNDERWRITE },
+    assessments: { when: ['Q2', 'Assessments Compass', 'Led by Kyle Lagunas'], title: 'What can a test tell you about a person?' },
+    'hourly-compass': { when: ['Q2', 'Hourly Compass', 'Led by Matt Charney'], title: 'Which tools hold up when you hire by the hundreds?' },
+    ats: { when: ['Q3', 'ATS Compass', 'Led by Kyle Lagunas and Matt Charney'], title: 'What should you expect from the system you work in all day?' },
+    sourcing: { when: ['Q3', 'Sourcing Compass', 'Led by Matt Charney'], title: 'Who is your search leaving out?' }
+  };
+  var LATER = '<p>A Category Compass is our evaluation of one type of hiring technology. Up to 12 vendors take part, and every product faces the same criteria.</p>';
+  var NAME = ['name', 'Name', 'text', 'name'], EMAIL = ['email', 'Work email', 'email', 'email'], CO = ['company', 'Company', 'text', 'organization'];
+  var FORMS = {
+    rfi: { button: 'Join the RFI', fields: [NAME, EMAIL, CO, ['product', 'Product name', 'text'], ['stage', 'Stage of hiring it covers', 'text'], ['customers', 'Number of paying customers', 'number']],
+      done: 'Thank you. We have your details. Our analysts will review them and reply by [date to confirm].' },
+    underwrite: { button: 'Underwrite this study', fields: [NAME, EMAIL, CO, ['understand', 'What do you want buyers to understand?', 'textarea']],
+      done: 'Thank you. We will be in touch within two business days to talk about this study.' },
+    report: { button: 'Send me the report', fields: [NAME, EMAIL, ['job_title', 'Job title', 'text', 'organization-title']],
+      done: 'You are on the list. We will email you when this study publishes.' },
+    opens: { button: 'Tell me when it opens', fields: [NAME, EMAIL, CO],
+      done: 'You are on the list. We will email you when this Compass opens to vendors.' }
+  };
+  function $(id) { return document.getElementById(id); }
+  var panel = $('ra-panel'), current = null;
+  function track(name, data) { if (window.gtag) gtag('event', name, data); }
+
+  function showForm(who) {
+    var study = STUDIES[current], key = !study.form ? 'opens' : who === 'leader' ? 'report' : study.form, form = FORMS[key];
+    $('ra-who').innerHTML = study[who] || '';
+    panel.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === who); });
+    $('ra-form').dataset.form = key;
+    $('ra-form').innerHTML = '<h3>' + form.button + '</h3>' + form.fields.map(function (f) {
+      var attrs = ' id="ra-' + f[0] + '" name="' + f[0] + '" required' + (f[3] ? ' autocomplete="' + f[3] + '"' : '');
+      return '<label>' + f[1] + (f[2] === 'textarea' ? '<textarea rows="3"' + attrs + '></textarea>' : '<input type="' + f[2] + '"' + (f[2] === 'number' ? ' min="0"' : '') + attrs + '>') + '</label>';
+    }).join('') + '<button class="btn-primary" type="submit">' + form.button + '</button>';
+  }
+  function openStudy(id, who) {
+    var study = STUDIES[id]; if (!study) return;
+    current = id;
+    var story = document.querySelector('[data-story="' + id + '"]');
+    $('ra-when').innerHTML = '<b>' + study.when[0] + '</b><span><strong>' + study.when[1] + '</strong>' + study.when[2] + '</span>';
+    $('ra-title').textContent = study.title;
+    $('ra-context').innerHTML = study.context || (story ? story.innerHTML : LATER);
+    $('ra-pick').style.display = study.form ? '' : 'none';
+    $('ra-extra').innerHTML = study.extra || '';
+    showForm(who || 'vendor');
+    if (!panel.open) panel.showModal();
+    panel.scrollTop = 0;
+    track('study_open', { study: id });
+  }
+  function fromHash() { openStudy(location.hash.slice(1)); }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-open],[data-pick],[data-meet],[data-close],a[href^="#"]');
+    if (e.target === panel) return panel.close();
+    if (!t) return;
+    if (t.dataset.open) openStudy(t.dataset.open, t.dataset.who);
+    else if (t.dataset.pick) showForm(t.dataset.pick);
+    else if (t.dataset.meet) { track('book_meeting', { position: t.dataset.meet }); $('kco-modal').classList.add('open'); }
+    else if ('close' in t.dataset) panel.close();
+    else if (STUDIES[t.getAttribute('href').slice(1)]) { e.preventDefault(); openStudy(t.getAttribute('href').slice(1)); history.replaceState(null, '', t.getAttribute('href')); }
+  });
+  panel.addEventListener('close', function () { if (STUDIES[location.hash.slice(1)]) history.replaceState(null, '', '#studies'); });
+  // STAGED: forms show their thank-you message but do not send yet. Each needs its MailerLite form before launch.
+  $('ra-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var key = this.dataset.form;
+    track('study_form', { study: current, form: key });
+    this.innerHTML = '<p role="status">' + FORMS[key].done + '</p>';
+  });
+  // fraud figures: play while on screen, stop when someone picks one or presses Pause
+  var art = $('ra-art'), pause = $('ra-pause'), figs = art.querySelectorAll('.ra-figs button'), at = 0, timer, seen = false, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(i) {
+    at = i;
+    figs.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i); });
+    art.querySelectorAll('.scene').forEach(function (g, n) { g.classList.toggle('on', n === i); });
+    art.querySelectorAll('.ra-says p').forEach(function (p, n) { p.classList.toggle('on', n === i); });
+  }
+  function run() {
+    clearInterval(timer);
+    pause.textContent = playing ? 'Pause' : 'Play';
+    if (playing && seen) timer = setInterval(function () { show((at + 1) % figs.length); }, 6500);
+  }
+  figs.forEach(function (b, n) { b.addEventListener('click', function () { playing = false; run(); show(n); }); });
+  pause.addEventListener('click', function () { playing = !playing; if (playing) show((at + 1) % figs.length); run(); });
+  pause.hidden = !playing;
+  if (playing) new IntersectionObserver(function (e) {
+    var now = e[e.length - 1].isIntersecting;
+    if (now && !seen) { show(-1); art.getBoundingClientRect(); show(0); }
+    seen = now; run();
+  }, { threshold: .4 }).observe(art);
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var onView = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('go'); onView.unobserve(e.target); } });
+    }, { threshold: .5 });
+    document.querySelectorAll('[data-play]').forEach(function (v) { v.classList.add('ra-play'); onView.observe(v); });
+  }
+
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="/" class="footer-brand">Kyle &amp; Co</a>
+    <nav class="footer-links">
+      <a href="/research/">Resources</a>
+      <a href="/vendors/">For Vendors</a>
+      <a href="/aicouncil">AI Council</a>
+      <a href="/blog">Blog</a>
+      
+    </nav>
+    <div class="footer-copy">&copy; 2026 Kyle &amp; Co.</div>
+  </div>
+</footer>
+
+<!-- KCO CONTACT MODAL -->
+<div id="kco-modal" class="kc-modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="kc-modal-box">
+    <button class="kc-modal-close" onclick="document.getElementById('kco-modal').classList.remove('open')" aria-label="Close">&#x2715;</button>
+    <div id="kco-form-view">
+      <div class="kc-modal-eyebrow">Kyle &amp; Co</div>
+      <h3 class="kc-modal-title">Let's talk about <em>your work.</em></h3>
+      <p class="kc-modal-sub">Tell us where you're starting from and what you're working through. Kyle &amp; Co typically responds within two business days.</p>
+      <form id="kco-form">
+        <div class="kc-form-row">
+          <input required type="text" name="fields[name]" placeholder="First name" class="kc-input">
+          <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
+        </div>
+        <input required type="email" name="fields[email]" placeholder="Work email" class="kc-input">
+        <div class="kc-form-row"><input required type="text" name="fields[job_title]" placeholder="Job title" class="kc-input"><input required type="text" name="fields[company]" placeholder="Company" class="kc-input"></div>
+        <div class="kc-check-group">
+          <div class="kc-check-label">What would you like help with?</div>
+          <label class="kc-check-opt"><input type="checkbox" name="fields[what_would_you_like_help_with][]" value="General Advisory"> General Advisory</label>
+          <label class="kc-check-opt"><input type="checkbox" name="fields[what_would_you_like_help_with][]" value="GTM Strategy"> GTM Strategy</label>
+          <label class="kc-check-opt"><input type="checkbox" name="fields[what_would_you_like_help_with][]" value="Field Marketing Activation"> Field Marketing Activation</label>
+          <label class="kc-check-opt"><input type="checkbox" name="fields[what_would_you_like_help_with][]" value="Schedule an Analyst Briefing"> Schedule an Analyst Briefing</label>
+        </div>
+        <textarea name="fields[anything_else_we_should_know]" placeholder="Anything else we should know? (optional)" rows="3" class="kc-input kc-textarea"></textarea>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <button type="submit" class="kc-modal-btn">Send message <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div id="kco-success" style="display:none;padding:2rem 0;text-align:center;">
+      <div class="kc-modal-eyebrow">Message received</div>
+      <h3 class="kc-modal-title" style="font-size:1.75rem;">We'll be in touch.</h3>
+      <p class="kc-modal-sub">Kyle &amp; Co typically responds within two business days. Need to chat sooner? Reach out at <a href="mailto:info@kyleandco.com" style="color:var(--navy);font-weight:500;">info@kyleandco.com</a>.</p>
+    </div>
+  </div>
+</div>
+<style>
+.kc-modal-overlay{ display: none; position: fixed; inset: 0; background: rgba(23,35,57,.55); z-index: 300; align-items: flex-start; justify-content: center; padding: 5rem 1.5rem 3rem; overflow-y: auto; }
+.kc-modal-overlay.open{ display: flex; animation: kcFadeUp .3s cubic-bezier(.22,1,.36,1); }
+@keyframes kcFadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kc-modal-box{ background: var(--ivory); max-width: 540px; width: 100%; border-radius: 16px; padding: 2.75rem; position: relative; box-shadow: 0 30px 80px rgba(23,35,57,.25); }
+.kc-modal-close{ position: absolute; top: 1rem; right: 1.25rem; background: none; border: none; font-size: 1.2rem; color: var(--slate); cursor: pointer; padding: .3rem .6rem; line-height: 1; }
+.kc-modal-close:hover{ color: var(--navy); }
+.kc-modal-eyebrow{ font-family: var(--font-mono); font-size: .875rem; color: var(--lilac-900); font-weight: 500; margin-bottom: .9rem; }
+.kc-modal-title{ font-family: var(--font-display); font-size: 1.85rem; font-weight: 400; line-height: 1.1; letter-spacing: -.02em; color: var(--navy); margin-bottom: .9rem; }
+.kc-modal-title em{ font-style: normal; color: inherit; font-weight: inherit; }
+.kc-modal-sub{ font-size: .93rem; color: var(--slate); line-height: 1.6; margin-bottom: 1.75rem; }
+.kc-form-row{ display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: .75rem; }
+.kc-input{ width: 100%; padding: .8rem 1rem; border: 1px solid #9684A4; border-radius: 8px; font-size: .9rem; font-family: inherit; color: var(--navy); background: var(--white); outline: none; transition: border-color .15s; display: block; margin-bottom: .75rem; }
+.kc-input:focus{ border-color: var(--navy); }
+.kc-input::placeholder{ color: var(--lilac); }
+.kc-textarea{ resize: vertical; line-height: 1.5; }
+.kc-modal-btn{ margin-top: .25rem; background: var(--navy); color: var(--ivory); border: none; border-radius: 100px; padding: 1rem 1.75rem; font-size: .9rem; font-weight: 500; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; transition: opacity .15s; }
+.kc-modal-btn:hover{ opacity: .88; }
+.kc-modal-note{ font-size: .72rem; color: var(--slate); text-align: center; margin-top: .25rem; }
+.kc-check-group{ padding: .85rem 1rem; border: 1px solid #9684A4; border-radius: 8px; background: var(--white); display: flex; flex-direction: column; gap: .5rem; margin-bottom: .75rem; }
+.kc-check-label{ font-size: .82rem; color: var(--slate); font-weight: 500; margin-bottom: .25rem; }
+.kc-check-opt{ display: flex; align-items: center; gap: .6rem; font-size: .88rem; color: var(--navy); cursor: pointer; }
+.kc-check-opt input[type="checkbox"]{ accent-color: var(--navy); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
+@media(max-width:600px){.kc-form-row{ grid-template-columns: 1fr; }.kc-modal-box{ padding: 2rem 1.5rem; }}
+</style>
+<script>
+document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".kc-modal-overlay.open").forEach(function(m){m.classList.remove("open");});});
+if(window.location.hash==='#contact'){document.addEventListener('DOMContentLoaded',function(){document.getElementById('kco-modal').classList.add('open');});}
+</script>
+<div class="pv">Preview, not live. Forms don’t send.</div>
+<script>document.addEventListener('submit',function(e){if(e.target.id==='kco-form'){e.preventDefault();document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block'}})</script>
+</body>
+</html>
