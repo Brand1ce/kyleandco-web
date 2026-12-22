@@ -155,9 +155,13 @@
 .ra-pay .ra-in { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; }
 .ra-pay h2 { color: var(--ivory); }
 .ra-pay p { color: rgba(247,241,234,.86); }
-.ra-close { background: var(--ivory); text-align: center; }
+.ra-close { background: var(--ivory); }
+.ra-close .ra-in { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .ra-close h2 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
-.ra-close p { margin: 1.4rem auto 2.2rem; max-width: 52ch; }
+.ra-close h2 + p { margin: 1.4rem 0 2.2rem; }
+.ra-close h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; letter-spacing: -.01em; color: var(--navy); margin-bottom: .7rem; }
+.ra-close h3 + p { margin: 0; }
+.ra-close p + h3 { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--lilac-300); }
 
 /* study panel */
 .ra-panel { border: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(580px, 100vw); max-width: none; background: var(--ivory); color: var(--navy); padding: 0; overflow-y: auto; }
@@ -180,7 +184,7 @@
 @media (max-width: 900px) {
   .ra section { padding: 3rem 1.5rem; }
   .ra .ra-hero { padding: 6rem 1.5rem 3rem; }
-  .ra-hero .ra-in, .ra-fraud .ra-in, .ra-pay .ra-in { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
+  .ra-hero .ra-in, .ra-fraud .ra-in, .ra-pay .ra-in, .ra-close .ra-in { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
   .ra-pay .ra-in { gap: 1.25rem; }
   .ra-art { padding: 1.25rem 1.4rem .75rem; }
   .ra-art svg { max-width: 300px; }
@@ -227,8 +231,7 @@
       <p>A CEO asks why the AI pilot is still a pilot. A store manager asks why the new hire stopped showing up. A buyer asks how your product differs from the sixty others that say the same thing.</p>
       <p>Someone has to answer, and we want that person to have evidence. Kyle &amp; Co is an independent research firm. We survey thousands of HR and talent leaders, look closely at the technology they are sold, and publish what we find.</p>
       <div class="ra-act">
-        <button class="btn-primary" data-meet="hero">Book a meeting <span aria-hidden="true">→</span></button>
-        <a href="#studies" class="btn-ghost">Find your question</a>
+        <a href="#studies" class="btn-primary">Find your question <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <ul class="ra-index" aria-label="The nine questions, by quarter">
@@ -354,9 +357,17 @@
 
 <section class="ra-close">
   <div class="ra-in">
-    <h2>Which question is on your desk?</h2>
-    <p>Bring us the one you keep getting asked. In 30 minutes we will tell you what we already know, and which 2027 study will tell you more.</p>
-    <button class="btn-primary" data-meet="closer">Book a meeting <span aria-hidden="true">→</span></button>
+    <div>
+      <h2>None of the nine fit?</h2>
+      <p>You may have a launch coming up, or a message that isn’t landing, and no study here covers it. We work with vendors on those too. Tell us what you are working on, and in 30 minutes we will tell you where we can help.</p>
+      <button class="btn-primary" data-meet="closer">Book a meeting <span aria-hidden="true">→</span></button>
+    </div>
+    <div>
+      <h3>Get known by the people you sell to</h3>
+      <p>Join us for a webinar, an event or a podcast, where HR and talent leaders can hear how you think before they sit through a demo.</p>
+      <h3>Get advice before you commit</h3>
+      <p>Bring an analyst your positioning, your product plan or your next launch. We will tell you what holds up and what a buyer is going to question.</p>
+    </div>
   </div>
 </section>
 </main>
