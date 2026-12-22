@@ -23,11 +23,18 @@
 .ra-hero .ra-in { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; }
 .ra-hero h1 { font-family: var(--font-display); font-weight: 600; font-variation-settings: "SOFT" 50, "WONK" 0; font-size: clamp(2.5rem, 4.6vw, 4.1rem); line-height: 1; letter-spacing: -.022em; color: var(--navy); margin: 1.1rem 0 1.75rem; text-wrap: balance; }
 .ra-hero .ra-year { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; letter-spacing: -.01em; color: var(--lilac-900); }
-.ra-index { background: var(--navy); border-radius: var(--r-lg); padding: 1.25rem 2rem; list-style: none; }
-.ra-index a { display: flex; justify-content: space-between; gap: 1.5rem; align-items: baseline; padding: .8rem 0; color: var(--ivory); text-decoration: none; font-family: var(--font-display); font-size: 1.08rem; line-height: 1.3; }
-.ra-index li + li { border-top: 1px solid rgba(247,241,234,.14); }
-.ra-index a:hover { color: var(--cream); }
-.ra-index span { font-weight: 600; font-size: 1.3rem; color: var(--cream); flex: none; }
+.ra-index { display: grid; gap: .75rem; }
+.ra .ra-index section { display: grid; grid-template-columns: 5.25rem 1fr; align-items: center; padding: .7rem 1.5rem; border-radius: var(--r-lg); color: var(--navy); }
+.ra-index b { font-family: var(--font-display); font-weight: 600; font-size: 2.9rem; line-height: 1; letter-spacing: -.03em; }
+.ra-index ul { list-style: none; margin: 0; padding: 0; }
+.ra-index a { display: flex; text-wrap: balance; align-items: center; min-height: 44px; padding: .45rem 0; color: inherit; text-decoration: none; font-family: var(--font-display); font-size: 1.08rem; line-height: 1.25; }
+.ra-index a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ra-index li + li { border-top: 1px solid rgba(39,55,82,.22); }
+.ra .ra-index .q1 { background: var(--cream-deep); }
+.ra .ra-index .q2 { background: var(--navy); color: var(--ivory); }
+.ra .ra-index .q2 li + li { border-color: rgba(247,241,234,.25); }
+.ra .ra-index .q3 { background: var(--lilac-300); }
+.ra .ra-index .q4 { background: #cfdff2; }
 
 .ra-fraud { background: var(--white); }
 .ra-fraud .ra-in { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center; }
@@ -169,7 +176,8 @@
   .ra-art svg { max-width: 300px; }
   .ra-row, .ra-grid { grid-template-columns: minmax(0,1fr); }
   .ra-txt { padding: 1.75rem 1.5rem 2rem; }
-  .ra-index { padding: .75rem 1.4rem; }
+  .ra .ra-index section { grid-template-columns: 4.25rem 1fr; padding: .7rem 1.1rem; }
+  .ra-index b { font-size: 2.4rem; }
   .ra-panel-in { padding: 3rem 1.4rem 5rem; }
 }
 </style>
@@ -213,17 +221,37 @@
         <a href="#studies" class="btn-primary">Explore the research <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <ul class="ra-index" aria-label="The nine questions, by quarter">
-      <li><a href="#fraud">What can a fraud tool catch, and what will it miss? <span>Q1</span></a></li>
-      <li><a href="#hourly">What would hourly workers say about how you hire? <span>Q1</span></a></li>
-      <li><a href="#momentum">Why is the AI pilot still a pilot? <span>Q2</span></a></li>
-      <li><a href="#assessments">What can a test tell you about a person? <span>Q2</span></a></li>
-      <li><a href="#hourly-compass">Which tools hold up when you hire by the hundreds? <span>Q2</span></a></li>
-      <li><a href="#yearbook">What did talent teams get done this year? <span>Q3</span></a></li>
-      <li><a href="#ats">What should you expect from the system you work in all day? <span>Q3</span></a></li>
-      <li><a href="#sourcing">Who is your search leaving out? <span>Q3</span></a></li>
-      <li><a href="#ai-in-hr">Whose job changes when HR buys AI? <span>Q4</span></a></li>
-    </ul>
+    <div class="ra-index">
+      <section class="q1" aria-label="First quarter">
+        <b aria-hidden="true">Q1</b>
+        <ul>
+          <li><a href="#fraud">What can a fraud tool catch, and what will it miss?</a></li>
+          <li><a href="#hourly">What would hourly workers say about how you hire?</a></li>
+        </ul>
+      </section>
+      <section class="q2" aria-label="Second quarter">
+        <b aria-hidden="true">Q2</b>
+        <ul>
+          <li><a href="#momentum">Why is the AI pilot still a pilot?</a></li>
+          <li><a href="#assessments">What can a test tell you about a person?</a></li>
+          <li><a href="#hourly-compass">Which tools hold up when you hire by the hundreds?</a></li>
+        </ul>
+      </section>
+      <section class="q3" aria-label="Third quarter">
+        <b aria-hidden="true">Q3</b>
+        <ul>
+          <li><a href="#yearbook">What did talent teams get done this year?</a></li>
+          <li><a href="#ats">What should you expect from the system you work in all day?</a></li>
+          <li><a href="#sourcing">Who is your search leaving out?</a></li>
+        </ul>
+      </section>
+      <section class="q4" aria-label="Fourth quarter">
+        <b aria-hidden="true">Q4</b>
+        <ul>
+          <li><a href="#ai-in-hr">Whose job changes when HR buys AI?</a></li>
+        </ul>
+      </section>
+    </div>
   </div>
 </section>
 
