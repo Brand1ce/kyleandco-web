@@ -306,8 +306,8 @@
       <h3>What can a fraud tool catch, and what will it miss?</h3>
       <p>The Fraud Compass takes up to 12 of those products and puts each one through the same evaluation. We publish what each does well and where it stops, so both of those people have something to point to.</p>
       <div class="ra-act">
-        <button class="btn-primary" data-open="fraud" data-who="vendor">Join the RFI <span aria-hidden="true">→</span></button>
-        <button class="btn-ghost" data-open="fraud" data-who="leader">Send me the report</button>
+        <button class="btn-primary" data-open="fraud" data-who="vendor">Vendors, join the RFI <span aria-hidden="true">→</span></button>
+        <button class="btn-ghost" data-open="fraud" data-who="leader">Send me the 2026 report</button>
       </div>
     </div>
   </div>
@@ -411,7 +411,10 @@
     fraud: { when: ['Q1', 'The Fraud Category Compass', 'First up, and open to vendors'], title: 'What can a fraud tool catch, and what will it miss?',
       context: '<p>A fake candidate can show up at any point in hiring, from the application to the first months on the job. We are evaluating products that help employers confirm a person is who they say they are.</p>',
       leader: '<p>You will be able to walk into a demo knowing what to ask, and walk into your security team’s office knowing what your tools leave uncovered.</p>',
-      vendor: '<p>You know what your product does. Here is a chance to have someone outside your company say so. We will ask for a written response with evidence within two weeks, a 60 to 90 minute demo, and hands-on access where you can give it. You check the facts before we publish, then sit down with our analysts to talk through where you stand.</p><p>To be considered, your product needs to be built for recruiting, sold on its own, and available today.</p>', form: 'rfi' },
+      vendor: '<p>You know what your product does. Here is a chance to have someone outside your company say so. We will ask for a written response with evidence within two weeks, a 60 to 90 minute demo, and hands-on access where you can give it. You check the facts before we publish, then sit down with our analysts to talk through where you stand.</p><p>To be considered, your product needs to be built for recruiting, sold on its own, and available today.</p>', form: 'rfi',
+      // The 2026 report is out now, so this panel hands it over as well as signing the person up for the Compass.
+      report: { button: 'Send me the 2026 report',
+        done: 'Thank you. The 2026 Candidate Fraud Report is on its way to your inbox. We will email you when the Fraud Category Compass publishes.</p><p><a class="btn-link" href="/candidatefraud/report/">Read the 2026 report now</a>' } },
     hourly: { when: ['Q1', 'State of Hourly &amp; Frontline Hiring', 'Led by Matt Charney'], title: 'What would hourly workers say about how you hire?', form: 'underwrite',
       leader: '<p>Find the step where your applicants give up, and hear why from people who apply for jobs like yours.</p>',
       vendor: '<p>Hear what workers think of applying before you plan your next feature or campaign.</p>' + UNDERWRITE },
@@ -450,17 +453,17 @@
   function track(name, data) { if (window.gtag) gtag('event', name, data); }
 
   function showForm(who) {
-    var study = STUDIES[current], key = !study.form ? 'opens' : who === 'leader' ? 'report' : study.form, form = FORMS[key];
+    var study = STUDIES[current], key = !study.form ? 'opens' : who === 'leader' ? 'report' : study.form, form = FORMS[key], button = (study[key] || form).button;
     $('ra-who').innerHTML = study[who] || '';
     panel.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === who); });
     $('ra-form').dataset.form = key;
     $('ra-form').action = '/api/subscribe.php?f=' + form.f;
     $('ra-form').__kcoTouch = 0;  // antibot.js times each form from its first click
-    $('ra-form').innerHTML = '<h3>' + form.button + '</h3>' + form.fields.map(function (f) {
+    $('ra-form').innerHTML = '<h3>' + button + '</h3>' + form.fields.map(function (f) {
       var attrs = ' id="ra-' + f[0] + '" name="fields[' + f[0] + ']" required' + (f[3] ? ' autocomplete="' + f[3] + '"' : '');
       return '<label>' + f[1] + (f[2] === 'textarea' ? '<textarea rows="3"' + attrs + '></textarea>' : '<input type="' + f[2] + '"' + (f[2] === 'number' ? ' min="0"' : '') + attrs + '>') + '</label>';
     }).join('') + '<div class="ra-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
-      '<p class="ra-note" role="alert"></p><button class="btn-primary" type="submit">' + form.button + '</button>';
+      '<p class="ra-note" role="alert"></p><button class="btn-primary" type="submit">' + button + '</button>';
   }
   function openStudy(id, who) {
     var study = STUDIES[id]; if (!study) return;
@@ -516,7 +519,7 @@
     send(el, data).then(function () {
       track('study_form', { study: study, form: key });
       try { localStorage.setItem('ra_' + key, JSON.stringify(picked)); } catch (err) {}
-      if (current === study && el.dataset.form === key) el.innerHTML = '<p role="status">' + form.done + '</p>';
+      if (current === study && el.dataset.form === key) el.innerHTML = '<div role="status"><p>' + (STUDIES[study][key] || form).done + '</p></div>';
     }, function () {
       button.disabled = false;
       if (el.contains(button)) note('Your details did not send. Please try again, or email info@kyleandco.com.');
