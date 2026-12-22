@@ -166,6 +166,10 @@
 .ra-form label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: .9rem; }
 .ra-form input, .ra-form textarea { display: block; width: 100%; margin-top: .3rem; padding: .7rem .9rem; border: 1px solid #9684A4; border-radius: 8px; font: 400 1rem var(--font-body); color: var(--navy); background: var(--white); }
 .ra-form .btn-primary { margin-top: .35rem; }
+.ra-form .btn-primary:disabled { opacity: .6; }
+.ra-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ra-note { font-weight: 500; color: #9B2C2C; }
+.ra-note:not(:empty) { margin-bottom: .9rem; }
 .ra-extra { margin-top: 1.25rem; }
 
 @media (max-width: 900px) {
@@ -214,7 +218,7 @@
   <div class="ra-in">
     <div>
       <p class="ra-year">The 2027 research agenda</p>
-      <h1>Nine hard questions about hiring, and the year we answer them</h1>
+      <h1>Nine hard questions about hiring, and in 2027 we answer them</h1>
       <p>A CEO asks why the AI pilot is still a pilot. A store manager asks why the new hire stopped showing up. A buyer asks how your product differs from the sixty others that say the same thing.</p>
       <p>Someone has to answer, and we want that person to have evidence. Kyle &amp; Co is an independent research firm. We survey thousands of HR and talent leaders, look closely at the technology they are sold, and publish what we find.</p>
       <div class="ra-act">
@@ -415,14 +419,15 @@
   };
   var LATER = '<p>A Category Compass is our evaluation of one type of hiring technology. Up to 12 vendors take part, and every product faces the same criteria.</p>';
   var NAME = ['name', 'Name', 'text', 'name'], EMAIL = ['email', 'Work email', 'email', 'email'], CO = ['company', 'Company', 'text', 'organization'];
+  // MailerLite forms. "persona" matches the labels already on the list. "study" names the field that records which study the person picked.
   var FORMS = {
-    rfi: { button: 'Join the RFI', fields: [NAME, EMAIL, CO, ['product', 'Product name', 'text'], ['stage', 'Stage of hiring it covers', 'text'], ['customers', 'Number of paying customers', 'number']],
+    rfi: { id: '207585339548633050', persona: 'Vendor', button: 'Join the RFI', fields: [NAME, EMAIL, CO, ['rfi_product_name', 'Product name', 'text'], ['rfi_hiring_stage', 'Stage of hiring it covers', 'text'], ['rfi_paying_customers', 'Number of paying customers', 'number']],
       done: 'Thank you. We have your details. Our analysts will review them and reply by [date to confirm].' },
-    underwrite: { button: 'Underwrite this study', fields: [NAME, EMAIL, CO, ['understand', 'What do you want buyers to understand?', 'textarea']],
+    underwrite: { id: '207585340431533418', persona: 'Vendor', study: 'underwriting_studies', button: 'Underwrite this study', fields: [NAME, EMAIL, CO, ['underwriting_message_for_buyers', 'What do you want buyers to understand?', 'textarea']],
       done: 'Thank you. We will be in touch within two business days to talk about this study.' },
-    report: { button: 'Send me the report', fields: [NAME, EMAIL, ['job_title', 'Job title', 'text', 'organization-title']],
+    report: { id: '207585341232645615', persona: 'HR/TA Practitioner', study: 'reports_requested', button: 'Send me the report', fields: [NAME, EMAIL, ['job_title', 'Job title', 'text', 'organization-title']],
       done: 'You are on the list. We will email you when this study publishes.' },
-    opens: { button: 'Tell me when it opens', fields: [NAME, EMAIL, CO],
+    opens: { id: '207585342034806472', persona: 'Vendor', study: 'compass_alerts_requested', button: 'Tell me when it opens', fields: [NAME, EMAIL, CO],
       done: 'You are on the list. We will email you when this Compass opens to vendors.' }
   };
   function $(id) { return document.getElementById(id); }
@@ -434,10 +439,13 @@
     $('ra-who').innerHTML = study[who] || '';
     panel.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === who); });
     $('ra-form').dataset.form = key;
+    
+    $('ra-form').__kcoTouch = 0;  // antibot.js times each form from its first click
     $('ra-form').innerHTML = '<h3>' + form.button + '</h3>' + form.fields.map(function (f) {
-      var attrs = ' id="ra-' + f[0] + '" name="' + f[0] + '" required' + (f[3] ? ' autocomplete="' + f[3] + '"' : '');
+      var attrs = ' id="ra-' + f[0] + '" name="fields[' + f[0] + ']" required' + (f[3] ? ' autocomplete="' + f[3] + '"' : '');
       return '<label>' + f[1] + (f[2] === 'textarea' ? '<textarea rows="3"' + attrs + '></textarea>' : '<input type="' + f[2] + '"' + (f[2] === 'number' ? ' min="0"' : '') + attrs + '>') + '</label>';
-    }).join('') + '<button class="btn-primary" type="submit">' + form.button + '</button>';
+    }).join('') + '<div class="ra-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
+      '<p class="ra-note" role="alert"></p><button class="btn-primary" type="submit">' + form.button + '</button>';
   }
   function openStudy(id, who) {
     var study = STUDIES[id]; if (!study) return;
@@ -466,12 +474,40 @@
     else if (STUDIES[t.getAttribute('href').slice(1)]) { e.preventDefault(); openStudy(t.getAttribute('href').slice(1)); history.replaceState(null, '', t.getAttribute('href')); }
   });
   panel.addEventListener('close', function () { if (STUDIES[location.hash.slice(1)]) history.replaceState(null, '', '#studies'); });
-  // STAGED: forms show their thank-you message but do not send yet. Each needs its MailerLite form before launch.
+  function note(text) { panel.querySelector('.ra-note').textContent = text; }
+  // antibot.js stops a form sent within 2.5 seconds and says nothing. Tell a real person what to do.
+  window.addEventListener('submit', function (e) {
+    if (e.target === $('ra-form') && Date.now() - (e.target.__kcoTouch || 0) < 2500) note('That was quick. Please check your details and send again.');
+  }, true);
+  // MailerLite keeps one answer per person, so send every study this browser has picked on this form.
+  function studies(key) {
+    var saved = [], name = STUDIES[current].when[1].replace('&amp;', '&');
+    try { saved = JSON.parse(localStorage.getItem('ra_' + key)) || []; } catch (err) {}
+    return saved.filter(function (s) { return s !== name; }).concat(name);
+  }
+  function send(form, data) {
+    return Promise.resolve();  // preview: nothing is sent
+  }
   $('ra-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var key = this.dataset.form;
-    track('study_form', { study: current, form: key });
-    this.innerHTML = '<p role="status">' + FORMS[key].done + '</p>';
+    var el = this, key = el.dataset.form, form = FORMS[key], study = current, picked = studies(key), data = new FormData(el), button = el.querySelector('button');
+    data.delete('website');
+    var name = data.get('fields[name]').trim().split(/\s+/);
+    data.set('fields[name]', name.shift());
+    if (name.length) data.append('fields[last_name]', name.join(' '));
+    data.append('fields[persona]', form.persona);
+    if (form.study) data.append('fields[' + form.study + ']', picked.join('; '));
+    new URLSearchParams(location.search).forEach(function (v, k) { if (/^utm_(source|medium|campaign|content)$/.test(k)) data.append('fields[' + k + ']', v); });
+    data.append('ml-submit', '1'); data.append('anticsrf', 'true');
+    button.disabled = true; note('');
+    send(el, data).then(function () {
+      track('study_form', { study: study, form: key });
+      try { localStorage.setItem('ra_' + key, JSON.stringify(picked)); } catch (err) {}
+      if (current === study && el.dataset.form === key) el.innerHTML = '<p role="status">' + form.done + '</p>';
+    }, function () {
+      button.disabled = false;
+      if (el.contains(button)) note('Your details did not send. Please try again, or email info@kyleandco.com.');
+    });
   });
   // fraud figures: play while on screen, stop when someone picks one or presses Pause
   var art = $('ra-art'), pause = $('ra-pause'), figs = art.querySelectorAll('.ra-figs button'), at = 0, timer, seen = false, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
