@@ -174,7 +174,13 @@ if ($TOKEN) {
   curl_close($ch);
 }
 
-if ($code === 200 || $code === 201) { done(200, 'Thanks'); }
+// Non-secret status for debugging (HTTP code and MailerLite's short error message only).
+$mlMsg = '';
+$j = json_decode($res, true);
+if (is_array($j) && isset($j['message']) && is_string($j['message'])) { $mlMsg = substr(preg_replace('/[^\x20-\x7E]/', '', $j['message']), 0, 150); }
+header('X-Signup-Result: ' . ($TOKEN ? "ml-{$code} {$mlMsg}" : 'no-token'));
+
+if ($code >= 200 && $code < 300) { done(200, 'Thanks'); }
 
 // MailerLite failed: email the signup so it can be added by hand.
 $lines = ["A website signup could not be added to MailerLite.", '', "Form: {$key}", "Email: {$email}"];
