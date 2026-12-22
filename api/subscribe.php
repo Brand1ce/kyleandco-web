@@ -147,8 +147,9 @@ foreach ($form['allowed'] as $f) {
 
 // Token
 $TOKEN = getenv('MAILERLITE_TOKEN');
-foreach ([__DIR__ . '/gate-secret.php', dirname(__DIR__) . '/candidatefraud/api/gate-secret.php'] as $p) {
-  if (!$TOKEN && is_readable($p)) { $TOKEN = (string) include $p; }
+$SRC = $TOKEN ? 'env' : '';
+foreach (['api' => __DIR__ . '/gate-secret.php', 'cf' => dirname(__DIR__) . '/candidatefraud/api/gate-secret.php'] as $name => $p) {
+  if (!$TOKEN && is_readable($p)) { $TOKEN = trim((string) include $p); $SRC = $name; }
 }
 
 $payload = [
@@ -167,6 +168,7 @@ if ($TOKEN) {
     CURLOPT_HTTPHEADER     => ["Authorization: Bearer {$TOKEN}", 'Accept: application/json', 'Content-Type: application/json'],
     CURLOPT_POSTFIELDS     => json_encode($payload),
     CURLOPT_TIMEOUT        => 10,
+    CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4, // the MailerLite token is IP-restricted; the server's allowed address is IPv4
   ]);
   $res  = (string) curl_exec($ch);
   $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -178,7 +180,7 @@ if ($TOKEN) {
 $mlMsg = '';
 $j = json_decode($res, true);
 if (is_array($j) && isset($j['message']) && is_string($j['message'])) { $mlMsg = substr(preg_replace('/[^\x20-\x7E]/', '', $j['message']), 0, 150); }
-header('X-Signup-Result: ' . ($TOKEN ? "ml-{$code} {$mlMsg}" : 'no-token'));
+header('X-Signup-Result: ' . ($TOKEN ? "ml-{$code} key:{$SRC} {$mlMsg}" : 'no-token'));
 
 if ($code >= 200 && $code < 300) { done(200, 'Thanks'); }
 
