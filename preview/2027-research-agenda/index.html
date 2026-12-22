@@ -3,26 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/favicon.png">
-<title>2027 Research Agenda: Nine Questions About Hiring | Kyle &amp; Co</title>
-<meta name="description" content="Can fraud tools catch a fake candidate? Why is the AI pilot still a pilot? See the nine questions Kyle &amp; Co is researching in 2027 and how to take part.">
-<link rel="canonical" href="https://kyleandco.com/research/2027/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://kyleandco.com/research/2027/">
-<meta property="og:title" content="Nine hard questions about hiring, and the year we answer them">
-<meta property="og:description" content="See the nine questions Kyle &amp; Co is researching in 2027 and how to take part.">
-<meta property="og:image" content="https://kyleandco.com/assets/img/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-H95H1WFLGC"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-H95H1WFLGC');
-</script>
+<title>Staged preview: 2027 research agenda</title>
 <link rel="stylesheet" href="/assets/site.css?v=20261106">
 <script defer src="/assets/site.js"></script>
+<style>html{color-scheme:light}.pv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;background:var(--white);border-radius:999px;padding:.6rem 1.2rem;box-shadow:var(--shadow-lg);font-size:.875rem;color:var(--slate);white-space:nowrap}.site-footer{padding-bottom:6rem}</style>
 <style>
 /* 2027 RESEARCH AGENDA */
 .ra section { padding: 5rem 2.5rem; }
@@ -200,7 +186,7 @@
       <a href="/research/" class="active">Resources</a>
       <div class="kco-rd-menu">
         <a href="/research/#research">Research</a>
-        <a href="/research/2027/">2027 research agenda</a>
+        <a href="#studies">2027 research agenda</a>
         <a href="/research/#podcasts">Podcasts</a>
         <a href="/research/#hosted">Webinars</a>
         <a href="/research/#appearances">Appearances</a>
@@ -515,8 +501,7 @@
       <div class="kc-modal-eyebrow">Kyle &amp; Co</div>
       <h3 class="kc-modal-title">Let's talk about <em>your work.</em></h3>
       <p class="kc-modal-sub">Tell us where you're starting from and what you're working through. Kyle &amp; Co typically responds within two business days.</p>
-      <iframe name="ml-kco-frame" style="display:none;"></iframe>
-      <form action="https://assets.mailerlite.com/jsonp/1555935/forms/185371122148050837/subscribe" method="post" target="ml-kco-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
+      <form id="kco-form">
         <div class="kc-form-row">
           <input required type="text" name="fields[name]" placeholder="First name" class="kc-input">
           <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
@@ -572,7 +557,7 @@
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".kc-modal-overlay.open").forEach(function(m){m.classList.remove("open");});});
 if(window.location.hash==='#contact'){document.addEventListener('DOMContentLoaded',function(){document.getElementById('kco-modal').classList.add('open');});}
 </script>
-
-<script src="/assets/js/antibot.js" defer></script>
+<div class="pv">Preview, not live. Forms don’t send.</div>
+<script>document.addEventListener('submit',function(e){if(e.target.id==='kco-form'){e.preventDefault();document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block'}})</script>
 </body>
 </html>
