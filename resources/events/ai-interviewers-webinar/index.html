@@ -83,8 +83,8 @@ html { scroll-behavior: smooth; }
 .wb-form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
 .wb-form label { display: flex; flex-direction: column; gap: .35rem; font: 500 .9375rem/1.3 var(--font-body); color: var(--navy); }
 .wb-form .full { grid-column: 1 / -1; }
-.wb-form input[type=text], .wb-form input[type=email] { width: 100%; padding: .85rem 1rem; border: 1px solid #7E7290; border-radius: 12px; font: 400 1rem var(--font-body); color: var(--navy); background: #fff; }
-.wb-form input:focus { outline: 2px solid #3C77B1; outline-offset: 1px; }
+.wb-form input[type=text], .wb-form input[type=email], .wb-form select { width: 100%; padding: .85rem 1rem; border: 1px solid #7E7290; border-radius: 12px; font: 400 1rem var(--font-body); color: var(--navy); background: #fff; }
+.wb-form input:focus, .wb-form select:focus { outline: 2px solid #3C77B1; outline-offset: 1px; }
 .wb-submit { background: var(--navy); color: var(--ivory); border: none; border-radius: var(--r-pill); padding: 1.05rem 2rem; font: 500 1.0625rem var(--font-body); cursor: pointer; transition: background .15s; }
 .wb-submit:hover { background: var(--navy-700); }
 .wb-submit:focus-visible, .wb-jump:focus-visible { outline: 3px solid #3C77B1; outline-offset: 3px; }
@@ -164,6 +164,17 @@ html { scroll-behavior: smooth; }
           <label>First name<input type="text" name="fields[name]" required autocomplete="given-name"></label>
           <label>Last name<input type="text" name="fields[last_name]" required autocomplete="family-name"></label>
           <label class="full">Work email<input type="email" name="fields[email]" required autocomplete="email"></label>
+          <label class="full">Your role<select required name="fields[persona]">
+            <option value="">Your role</option>
+            <option value="HR leader / exec">HR leader / exec</option>
+            <option value="HR business partner">HR business partner</option>
+            <option value="Talent Acquisition">Talent acquisition</option>
+            <option value="HR ops / HRIT">HR ops / HRIT</option>
+            <option value="HR tech vendor">HR tech vendor</option>
+            <option value="Analyst / consultant">Analyst / Consultant</option>
+            <option value="Press">Press</option>
+            <option value="Other">Other</option>
+          </select></label>
           <label>Company<input type="text" name="fields[company]" required autocomplete="organization"></label>
           <label>Job title<input type="text" name="fields[job_title]" required autocomplete="organization-title"></label>
           <input type="hidden" name="fields[utm_source]" data-utm="utm_source">
@@ -274,6 +285,17 @@ html { scroll-behavior: smooth; }
           <input required type="text" name="fields[last_name]" placeholder="Last name" aria-label="Last name" class="kc-input">
         </div>
         <input required type="email" name="fields[email]" placeholder="Work email" aria-label="Work email" class="kc-input" style="margin-bottom:.75rem;">
+        <select required name="fields[persona]" class="kc-input" style="margin-bottom:.75rem;" aria-label="Your role">
+          <option value="">Your role</option>
+          <option value="HR leader / exec">HR leader / exec</option>
+          <option value="HR business partner">HR business partner</option>
+          <option value="Talent Acquisition">Talent acquisition</option>
+          <option value="HR ops / HRIT">HR ops / HRIT</option>
+          <option value="HR tech vendor">HR tech vendor</option>
+          <option value="Analyst / consultant">Analyst / Consultant</option>
+          <option value="Press">Press</option>
+          <option value="Other">Other</option>
+        </select>
         <input required type="text" name="fields[company]" placeholder="Company" aria-label="Company" class="kc-input" style="margin-bottom:.75rem;">
         <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
         <button type="submit" class="kc-modal-btn">Send message <span aria-hidden="true">→</span></button>

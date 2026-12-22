@@ -35,7 +35,7 @@ $FORMS = [
   ],
   // Newsletter (blog + research). Old form 155676694376613273 "Launch Page".
   'newsletter' => [
-    'groups'   => ['157018385748592505', '157018878691509691', '157305477360780309'], // 1. Practitioner, 2. Vendor, Consultant
+    'groups'   => [], // role group only (see $ROLES)
     'required' => ['name'],
     'allowed'  => ['last_name', 'company'],
   ],
@@ -122,6 +122,23 @@ $FORMS = [
   ],
 ];
 
+// Every form requires a role ("persona" field). It decides the main list group,
+// added on top of the form's own groups. Press and Other get no main group.
+const PRACTITIONER = '157018385748592505'; // 1. Practitioner
+const VENDOR       = '157018878691509691'; // 2. Vendor
+const CONSULTANT   = '157305477360780309'; // Consultant
+$ROLES = [
+  'HR leader / exec'     => PRACTITIONER,
+  'HR business partner'  => PRACTITIONER,
+  'Talent Acquisition'   => PRACTITIONER,
+  'HR ops / HRIT'        => PRACTITIONER,
+  'Practitioner'         => PRACTITIONER, // blog index radio
+  'HR tech vendor'       => VENDOR,
+  'Analyst / consultant' => CONSULTANT,
+  'Press'                => null,
+  'Other'                => null,
+];
+
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
 
@@ -164,6 +181,13 @@ foreach ($form['required'] as $f) {
   if ($v === '') { done(400, 'Missing required field: ' . $f); }
   $fields[$f] = $v;
 }
+$role = clean(isset($in['persona']) ? $in['persona'] : '');
+if (!array_key_exists($role, $ROLES)) { done(400, 'Please choose your role'); }
+$fields['persona'] = $role;
+$groups = $form['groups'];
+if ($ROLES[$role]) { $groups[] = $ROLES[$role]; }
+$groups = array_values(array_unique($groups));
+
 foreach ($form['allowed'] as $f) {
   $v = clean(isset($in[$f]) ? $in[$f] : '');
   if ($v !== '') { $fields[$f] = $v; } // never send blanks, so existing data isn't wiped
@@ -179,7 +203,7 @@ foreach (['api' => __DIR__ . '/gate-secret.php', 'cf' => dirname(__DIR__) . '/ca
 $payload = [
   'email'      => $email,
   'fields'     => $fields,
-  'groups'     => $form['groups'],
+  'groups'     => $groups,
   'ip_address' => isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : null,
 ];
 
@@ -212,7 +236,7 @@ if ($code >= 200 && $code < 300) { done(200, 'Thanks'); }
 $lines = ["A website signup could not be added to MailerLite.", '', "Form: {$key}", "Email: {$email}"];
 foreach ($fields as $k => $v) { $lines[] = "{$k}: {$v}"; }
 $lines[] = '';
-$lines[] = 'Groups: ' . implode(', ', $form['groups']);
+$lines[] = 'Groups: ' . implode(', ', $groups);
 $lines[] = "MailerLite HTTP {$code} {$err}";
 $lines[] = substr($res, 0, 500);
 @mail(ALERT_TO, "Website signup failed ({$key})", implode("\n", $lines), "From: website@kyleandco.com\r\nContent-Type: text/plain; charset=utf-8");

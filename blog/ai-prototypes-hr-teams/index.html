@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="A prototype that never launches can still pay off. Daniel Morales on what People teams learn from building AI tools and how to count it." />
 <meta name="twitter:image" content="https://kyleandco.com/blog-assets/ai-prototypes-hr-teams/ai-prototypes-hr-teams-hero.png" />
 <link rel="stylesheet" href="/assets/site.css?v=20261106">
-<link rel="stylesheet" href="/assets/blog-post.css">
+<link rel="stylesheet" href="/assets/blog-post.css?v=20261222">
 <script defer src="/assets/site.js"></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Progress Doesn't Always Look Like a Launch", "description": "A prototype that never launches can still pay off. Daniel Morales on what People teams learn from building AI tools and how to count it.", "author": {"@type": "Person", "name": "Daniel Morales"}, "publisher": {"@type": "Organization", "name": "Kyle & Co", "url": "https://kyleandco.com"}, "image": "https://kyleandco.com/blog-assets/ai-prototypes-hr-teams/ai-prototypes-hr-teams-hero.png", "mainEntityOfPage": "https://kyleandco.com/blog/ai-prototypes-hr-teams/", "keywords": "AI prototypes, building AI in HR, People analytics, HR AI, HCAIC", "articleSection": "Thought Leadership"}</script>
@@ -124,6 +124,17 @@
     <form class="subscribe-form" action="/api/subscribe.php?f=newsletter" method="post" target="ml-submit-frame">
       <input type="text" name="fields[name]" placeholder="First name" required />
       <input type="email" name="fields[email]" placeholder="Work email" required />
+      <select required name="fields[persona]" aria-label="Your role">
+        <option value="">Your role</option>
+        <option value="HR leader / exec">HR leader / exec</option>
+        <option value="HR business partner">HR business partner</option>
+        <option value="Talent Acquisition">Talent acquisition</option>
+        <option value="HR ops / HRIT">HR ops / HRIT</option>
+        <option value="HR tech vendor">HR tech vendor</option>
+        <option value="Analyst / consultant">Analyst / Consultant</option>
+        <option value="Press">Press</option>
+        <option value="Other">Other</option>
+      </select>
       <input type="hidden" name="ml-submit" value="1" />
       <input type="hidden" name="anticsrf" value="true" />
       <button type="submit">Subscribe</button>

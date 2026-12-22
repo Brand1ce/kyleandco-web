@@ -1580,6 +1580,17 @@ function HCAIC_Final() {
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} />
                 <input required type="text" name="fields[name]" placeholder="First name" style={{ ...gateInput(C), minWidth: isMobile ? '100%' : '150px' }} />
                 <input required type="email" name="fields[email]" placeholder="Work email" style={{ ...gateInput(C), minWidth: isMobile ? '100%' : '240px' }} />
+                <select name="fields[persona]" required aria-label="Your role" style={{ ...gateInput(C), appearance: 'none', WebkitAppearance: 'none', minWidth: isMobile ? '100%' : '180px' }}>
+                  <option value="">Your role</option>
+                  <option value="HR leader / exec">HR leader / exec</option>
+                  <option value="HR business partner">HR business partner</option>
+                  <option value="Talent Acquisition">Talent acquisition</option>
+                  <option value="HR ops / HRIT">HR ops / HRIT</option>
+                  <option value="HR tech vendor">HR tech vendor</option>
+                  <option value="Analyst / consultant">Analyst / Consultant</option>
+                  <option value="Press">Press</option>
+                  <option value="Other">Other</option>
+                </select>
                 <input type="hidden" name="ml-submit" value="1" />
                 <input type="hidden" name="anticsrf" value="true" />
                 <button type="submit" style={{ background: C.navy, color: C.ivory, padding: '0.85rem 1.6rem', borderRadius: '100px', border: 'none', fontSize: '1.02rem', fontWeight: 500, cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap' }}>Subscribe</button>
@@ -2120,6 +2131,17 @@ The Year One Toolkit · proof of what the Council ships
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }} />
                   <input required type="text" name="fields[name]" placeholder="Full name" style={gateInput(C)} />
                   <input required type="email" name="fields[email]" placeholder="Work email" style={gateInput(C)} />
+                  <select name="fields[persona]" required aria-label="Your role" style={{ ...gateInput(C), appearance: 'none', WebkitAppearance: 'none' }}>
+                    <option value="">Your role</option>
+                    <option value="HR leader / exec">HR leader / exec</option>
+                    <option value="HR business partner">HR business partner</option>
+                    <option value="Talent Acquisition">Talent acquisition</option>
+                    <option value="HR ops / HRIT">HR ops / HRIT</option>
+                    <option value="HR tech vendor">HR tech vendor</option>
+                    <option value="Analyst / consultant">Analyst / Consultant</option>
+                    <option value="Press">Press</option>
+                    <option value="Other">Other</option>
+                  </select>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
                     <input required type="text" name="fields[job_title]" placeholder="Job title" style={gateInput(C)} />
                     <input required type="text" name="fields[company]" placeholder="Company" style={gateInput(C)} />
@@ -2244,6 +2266,17 @@ The Year One Toolkit · proof of what the Council ships
                     <input required type="text" name="fields[last_name]" placeholder="Last name" style={gateInput(C)} />
                   </div>
                   <input required type="email" name="fields[email]" placeholder="Work email" style={gateInput(C)} />
+                  <select name="fields[persona]" required aria-label="Your role" style={{ ...gateInput(C), appearance: 'none', WebkitAppearance: 'none' }}>
+                    <option value="">Your role</option>
+                    <option value="HR leader / exec">HR leader / exec</option>
+                    <option value="HR business partner">HR business partner</option>
+                    <option value="Talent Acquisition">Talent acquisition</option>
+                    <option value="HR ops / HRIT">HR ops / HRIT</option>
+                    <option value="HR tech vendor">HR tech vendor</option>
+                    <option value="Analyst / consultant">Analyst / Consultant</option>
+                    <option value="Press">Press</option>
+                    <option value="Other">Other</option>
+                  </select>
                   <input required type="text" name="fields[company]" placeholder="Company" style={gateInput(C)} />
                   <div style={{ padding: '0.85rem 1rem', border: '1px solid rgba(39,55,82,0.18)', borderRadius: '12px', background: '#fff' }}>
                     <div style={{ fontSize: '1.06rem', color: C.slate, marginBottom: '0.75rem', fontWeight: 500 }}>What would you like help with?</div>
@@ -2397,6 +2430,17 @@ The Year One Toolkit · proof of what the Council ships
                       <input required type="text" name="fields[last_name]" placeholder="Last name" style={gateInput(C)} />
                     </div>
                     <input required type="email" name="fields[email]" placeholder="Work email" style={gateInput(C)} />
+                    <select name="fields[persona]" required aria-label="Your role" style={{ ...gateInput(C), appearance: 'none', WebkitAppearance: 'none' }}>
+                      <option value="">Your role</option>
+                      <option value="HR leader / exec">HR leader / exec</option>
+                      <option value="HR business partner">HR business partner</option>
+                      <option value="Talent Acquisition">Talent acquisition</option>
+                      <option value="HR ops / HRIT">HR ops / HRIT</option>
+                      <option value="HR tech vendor">HR tech vendor</option>
+                      <option value="Analyst / consultant">Analyst / Consultant</option>
+                      <option value="Press">Press</option>
+                      <option value="Other">Other</option>
+                    </select>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
                       <input required type="text" name="fields[job_title]" placeholder="Job title" style={gateInput(C)} />
                       <input required type="text" name="fields[company]" placeholder="Company" style={gateInput(C)} />

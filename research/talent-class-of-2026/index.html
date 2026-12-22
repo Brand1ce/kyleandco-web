@@ -344,6 +344,17 @@
           <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
         </div>
         <input required type="email" name="fields[email]" placeholder="Work email" class="kc-input" style="margin-bottom:.75rem;">
+        <select required name="fields[persona]" class="kc-input" style="margin-bottom:.75rem;" aria-label="Your role">
+          <option value="">Your role</option>
+          <option value="HR leader / exec">HR leader / exec</option>
+          <option value="HR business partner">HR business partner</option>
+          <option value="Talent Acquisition">Talent acquisition</option>
+          <option value="HR ops / HRIT">HR ops / HRIT</option>
+          <option value="HR tech vendor">HR tech vendor</option>
+          <option value="Analyst / consultant">Analyst / Consultant</option>
+          <option value="Press">Press</option>
+          <option value="Other">Other</option>
+        </select>
         <input required type="text" name="fields[company]" placeholder="Company" class="kc-input" style="margin-bottom:.75rem;">
         <input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
         <button type="submit" class="kc-modal-btn">Send message <span aria-hidden="true">→</span></button>

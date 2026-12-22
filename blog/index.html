@@ -78,7 +78,7 @@ body[data-page="blog"] { background: #fff; }
   font-size: .875rem; color: var(--ivory); transition: background .15s;
 }
 .persona-option:hover { background: var(--navy-dark); }
-.persona-option input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--sky); flex-shrink: 0; }
+.persona-option input[type="checkbox"], .persona-option input[type="radio"] { width: 14px; height: 14px; accent-color: var(--sky); flex-shrink: 0; }
 .subscribe-form button {
   width: 100%; background: var(--ivory); color: var(--navy); border: 0; border-radius: var(--r-pill);
   padding: 1rem 1.5rem; font-size: .9375rem; font-weight: 500; font-family: inherit; cursor: pointer; margin-top: .25rem;
@@ -717,10 +717,10 @@ body[data-page="blog"] { background: #fff; }
       <div class="subscribe-persona">
         <p class="persona-label">I'm a</p>
         <div class="persona-grid">
-          <label class="persona-option"><input type="checkbox" name="fields[practitioners]" value="yes" /><span>Practitioner</span></label>
-          <label class="persona-option"><input type="checkbox" name="fields[vendors]" value="yes" /><span>Vendor</span></label>
-          <label class="persona-option"><input type="checkbox" name="fields[consultants]" value="yes" /><span>Consultant</span></label>
-          <label class="persona-option"><input type="checkbox" name="fields[press]" value="yes" /><span>Press</span></label>
+          <label class="persona-option"><input type="radio" name="fields[persona]" value="Practitioner" required /><span>Practitioner</span></label>
+          <label class="persona-option"><input type="radio" name="fields[persona]" value="HR tech vendor" /><span>Vendor</span></label>
+          <label class="persona-option"><input type="radio" name="fields[persona]" value="Analyst / consultant" /><span>Consultant</span></label>
+          <label class="persona-option"><input type="radio" name="fields[persona]" value="Press" /><span>Press</span></label>
         </div>
       </div>
       <input type="hidden" name="ml-submit" value="1" />

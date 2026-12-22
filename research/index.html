@@ -688,6 +688,17 @@ body[data-page="research"] { --accent: var(--sky); }
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <input required type="text" name="fields[name]" placeholder="First name" style="flex:1 1 140px;padding:.8rem 1.1rem;border-radius:8px;border:1px solid rgba(39,55,82,.2);font-family:inherit;font-size:.95rem;outline:none;">
         <input required type="email" name="fields[email]" placeholder="Your email" style="flex:2 1 200px;padding:.8rem 1.1rem;border-radius:8px;border:1px solid rgba(39,55,82,.2);font-family:inherit;font-size:.95rem;outline:none;">
+        <select required name="fields[persona]" aria-label="Your role" style="flex:1 1 160px;padding:.8rem 1.1rem;border-radius:8px;border:1px solid rgba(39,55,82,.2);font-family:inherit;font-size:.95rem;outline:none;background:#fff;color:inherit;">
+          <option value="">Your role</option>
+          <option value="HR leader / exec">HR leader / exec</option>
+          <option value="HR business partner">HR business partner</option>
+          <option value="Talent Acquisition">Talent acquisition</option>
+          <option value="HR ops / HRIT">HR ops / HRIT</option>
+          <option value="HR tech vendor">HR tech vendor</option>
+          <option value="Analyst / consultant">Analyst / Consultant</option>
+          <option value="Press">Press</option>
+          <option value="Other">Other</option>
+        </select>
         <button type="submit" class="btn-primary">Subscribe <span aria-hidden="true">→</span></button>
       </div>
     </form>
@@ -723,6 +734,17 @@ body[data-page="research"] { --accent: var(--sky); }
           <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
         </div>
         <input required type="email" name="fields[email]" placeholder="Work email" class="kc-input">
+        <select required name="fields[persona]" class="kc-input" aria-label="Your role">
+          <option value="">Your role</option>
+          <option value="HR leader / exec">HR leader / exec</option>
+          <option value="HR business partner">HR business partner</option>
+          <option value="Talent Acquisition">Talent acquisition</option>
+          <option value="HR ops / HRIT">HR ops / HRIT</option>
+          <option value="HR tech vendor">HR tech vendor</option>
+          <option value="Analyst / consultant">Analyst / Consultant</option>
+          <option value="Press">Press</option>
+          <option value="Other">Other</option>
+        </select>
         <div class="kc-form-row"><input required type="text" name="fields[job_title]" placeholder="Job title" class="kc-input"><input required type="text" name="fields[company]" placeholder="Company" class="kc-input"></div>
         <div class="kc-check-group">
           <div class="kc-check-label">What would you like help with?</div>
