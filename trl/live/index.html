@@ -114,12 +114,12 @@ h1 b{font-weight:900;color:var(--magenta)}
 }
 .replay__sub{font-size:.95rem;line-height:1.55;color:var(--purple);margin-bottom:1.3rem;max-width:52ch}
 .f{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.f input{
+.f input, .f select{
   flex:1 1 200px;min-width:0;font-family:inherit;font-size:.98rem;color:var(--indigo);
   padding:.8rem .95rem;border:1px solid rgba(34,26,76,.2);border-radius:8px;
   background:var(--white);outline:none;transition:border-color .16s ease,box-shadow .16s ease;
 }
-.f input:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(178,70,174,.15)}
+.f input:focus, .f select:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(178,70,174,.15)}
 .btn{
   flex:none;background:var(--indigo);color:var(--pink-light);border:0;cursor:pointer;
   font-family:inherit;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
@@ -198,6 +198,17 @@ h1 b{font-weight:900;color:var(--magenta)}
             method="post" target="trl_replay_sink">
         <input type="text" name="fields[name]" placeholder="First name" required autocomplete="given-name" aria-label="First name">
         <input type="email" name="fields[email]" placeholder="Work email" required autocomplete="email" aria-label="Work email">
+        <select required name="fields[persona]" aria-label="Your role">
+          <option value="">Your role</option>
+          <option value="HR leader / exec">HR leader / exec</option>
+          <option value="HR business partner">HR business partner</option>
+          <option value="Talent Acquisition">Talent acquisition</option>
+          <option value="HR ops / HRIT">HR ops / HRIT</option>
+          <option value="HR tech vendor">HR tech vendor</option>
+          <option value="Analyst / consultant">Analyst / Consultant</option>
+          <option value="Press">Press</option>
+          <option value="Other">Other</option>
+        </select>
         <input type="hidden" name="fields[source]" value="live-trl">
         <input type="hidden" name="ml-submit" value="1">
         <input type="hidden" name="anticsrf" value="true">

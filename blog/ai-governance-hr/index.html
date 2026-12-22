@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="AI governance isn&#x27;t a brake pedal. Bruce Nichols of the Human-Centric AI Council on how HR leaders can use governance to move faster with AI, safely." />
 <meta name="twitter:image" content="https://kyleandco.com/blog-assets/ai-governance-hr/ai-governance-hr-hero.png" />
 <link rel="stylesheet" href="/assets/site.css?v=20261106">
-<link rel="stylesheet" href="/assets/blog-post.css">
+<link rel="stylesheet" href="/assets/blog-post.css?v=20261222">
 <script defer src="/assets/site.js"></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI Governance Is Not a Brake Pedal", "description": "AI governance isn't a brake pedal. Bruce Nichols of the Human-Centric AI Council on how HR leaders can use governance to move faster with AI, safely.", "author": {"@type": "Person", "name": "Bruce Nichols"}, "publisher": {"@type": "Organization", "name": "Kyle & Co", "url": "https://kyleandco.com"}, "image": "https://kyleandco.com/blog-assets/ai-governance-hr/ai-governance-hr-hero.png", "mainEntityOfPage": "https://kyleandco.com/blog/ai-governance-hr/", "keywords": "AI governance, HR AI, AI trust and safety, responsible AI, HCAIC", "articleSection": "Thought Leadership"}</script>
@@ -144,6 +144,17 @@
     <form class="subscribe-form" action="/api/subscribe.php?f=newsletter" method="post" target="ml-submit-frame">
       <input type="text" name="fields[name]" placeholder="First name" required />
       <input type="email" name="fields[email]" placeholder="Work email" required />
+      <select required name="fields[persona]" aria-label="Your role">
+        <option value="">Your role</option>
+        <option value="HR leader / exec">HR leader / exec</option>
+        <option value="HR business partner">HR business partner</option>
+        <option value="Talent Acquisition">Talent acquisition</option>
+        <option value="HR ops / HRIT">HR ops / HRIT</option>
+        <option value="HR tech vendor">HR tech vendor</option>
+        <option value="Analyst / consultant">Analyst / Consultant</option>
+        <option value="Press">Press</option>
+        <option value="Other">Other</option>
+      </select>
       <input type="hidden" name="ml-submit" value="1" />
       <input type="hidden" name="anticsrf" value="true" />
       <button type="submit">Subscribe</button>

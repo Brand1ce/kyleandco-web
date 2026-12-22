@@ -27,7 +27,7 @@
 <meta name="twitter:description" content="An 80% time savings was a great KPI, but not the whole story. Kate Warman shares three questions to set the baseline that proves AI value." />
 <meta name="twitter:image" content="https://kyleandco.com/blog-assets/ai-value-realization/ai-value-realization-hero.png" />
 <link rel="stylesheet" href="/assets/site.css?v=20261106">
-<link rel="stylesheet" href="/assets/blog-post.css">
+<link rel="stylesheet" href="/assets/blog-post.css?v=20261222">
 <script defer src="/assets/site.js"></script>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "When a Great AI KPI Tells an Incomplete Story", "description": "An 80% time savings was a great KPI, but not the whole story. Kate Warman shares three questions to set the baseline that proves AI value.", "author": {"@type": "Person", "name": "Kate Warman"}, "publisher": {"@type": "Organization", "name": "Kyle & Co", "url": "https://kyleandco.com"}, "image": "https://kyleandco.com/blog-assets/ai-value-realization/ai-value-realization-hero.png", "mainEntityOfPage": "https://kyleandco.com/blog/ai-value-realization/", "keywords": "AI value realization, AI KPIs, AI baseline, HR AI, HCAIC", "articleSection": "Thought Leadership"}</script>
@@ -141,6 +141,17 @@
     <form class="subscribe-form" action="/api/subscribe.php?f=newsletter" method="post" target="ml-submit-frame">
       <input type="text" name="fields[name]" placeholder="First name" required />
       <input type="email" name="fields[email]" placeholder="Work email" required />
+      <select required name="fields[persona]" aria-label="Your role">
+        <option value="">Your role</option>
+        <option value="HR leader / exec">HR leader / exec</option>
+        <option value="HR business partner">HR business partner</option>
+        <option value="Talent Acquisition">Talent acquisition</option>
+        <option value="HR ops / HRIT">HR ops / HRIT</option>
+        <option value="HR tech vendor">HR tech vendor</option>
+        <option value="Analyst / consultant">Analyst / Consultant</option>
+        <option value="Press">Press</option>
+        <option value="Other">Other</option>
+      </select>
       <input type="hidden" name="ml-submit" value="1" />
       <input type="hidden" name="anticsrf" value="true" />
       <button type="submit">Subscribe</button>

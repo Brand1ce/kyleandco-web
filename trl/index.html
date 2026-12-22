@@ -215,13 +215,13 @@ body.rm-open{overflow:hidden}
   font-size:.62rem;font-weight:700;letter-spacing:.14em;
   text-transform:uppercase;color:var(--purple);
 }
-.f input{
+.f input, .f select{
   font-family:inherit;font-size:.95rem;font-weight:400;color:var(--indigo);
   padding:.7rem .85rem;border:1px solid rgba(34,26,76,.2);
   border-radius:8px;background:var(--white);outline:none;
   transition:border-color .16s ease, box-shadow .16s ease;
 }
-.f input:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(178,70,174,.15)}
+.f input:focus, .f select:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(178,70,174,.15)}
 .f .btn{width:100%;margin-top:.35rem;text-align:center}
 .sink{display:none}
 .done{text-align:center}
@@ -391,6 +391,17 @@ body.rm-open{overflow:hidden}
             <label>Last name<input type="text" name="fields[last_name]" required autocomplete="family-name"></label>
           </div>
           <label>Work email<input type="email" name="fields[email]" required autocomplete="email"></label>
+          <label>Your role<select required name="fields[persona]">
+            <option value="">Your role</option>
+            <option value="HR leader / exec">HR leader / exec</option>
+            <option value="HR business partner">HR business partner</option>
+            <option value="Talent Acquisition">Talent acquisition</option>
+            <option value="HR ops / HRIT">HR ops / HRIT</option>
+            <option value="HR tech vendor">HR tech vendor</option>
+            <option value="Analyst / consultant">Analyst / Consultant</option>
+            <option value="Press">Press</option>
+            <option value="Other">Other</option>
+          </select></label>
           <div class="f__row">
             <label>Job title<input type="text" name="fields[job_title]" autocomplete="organization-title"></label>
             <label>Company<input type="text" name="fields[company]" autocomplete="organization"></label>
