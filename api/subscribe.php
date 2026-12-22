@@ -96,6 +96,30 @@ $FORMS = [
                    'what_would_you_hope_to_contribute_or_explore_in_this_council'],
     'allowed'  => ['anything_else_we_should_know'],
   ],
+  // 2027 research agenda: join the Fraud Compass RFI. The group feeds the team RFI sheet.
+  'agenda-rfi' => [
+    'groups'   => ['207585325251299107'],
+    'required' => ['name', 'company', 'persona', 'rfi_product_name', 'rfi_hiring_stage', 'rfi_paying_customers'],
+    'allowed'  => ['last_name', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'],
+  ],
+  // 2027 research agenda: underwrite a study.
+  'agenda-underwrite' => [
+    'groups'   => ['207585325911902107'],
+    'required' => ['name', 'company', 'persona', 'underwriting_studies', 'underwriting_message_for_buyers'],
+    'allowed'  => ['last_name', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'],
+  ],
+  // 2027 research agenda: send me the report.
+  'agenda-report' => [
+    'groups'   => ['207585326861911399'],
+    'required' => ['name', 'job_title', 'persona', 'reports_requested'],
+    'allowed'  => ['last_name', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'],
+  ],
+  // 2027 research agenda: tell me when a Compass opens.
+  'agenda-opens' => [
+    'groups'   => ['207585327507834575'],
+    'required' => ['name', 'company', 'persona', 'compass_alerts_requested'],
+    'allowed'  => ['last_name', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'],
+  ],
 ];
 
 header('Cache-Control: no-store');
