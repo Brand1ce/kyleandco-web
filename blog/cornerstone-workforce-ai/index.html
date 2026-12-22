@@ -256,7 +256,7 @@
   <div class="subscribe-inner">
     <h3>Don't miss what's next.</h3>
     <p>New analysis, takes, and practitioner perspectives — straight to your inbox. No noise, no vendor pitches. Just the work.</p>
-    <form class="subscribe-form" action="https://assets.mailerlite.com/jsonp/1555935/forms/155676694376613273/subscribe" method="post" target="ml-submit-frame">
+    <form class="subscribe-form" action="/api/subscribe.php?f=newsletter" method="post" target="ml-submit-frame">
       <input type="text" name="fields[name]" placeholder="First name" required />
       <input type="email" name="fields[email]" placeholder="Work email" required />
       <input type="hidden" name="ml-submit" value="1" />
@@ -289,6 +289,6 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 </script>
 
-<script src="/assets/js/antibot.js" defer></script>
+<script src="/assets/js/antibot.js?v=2" defer></script>
 </body>
 </html>

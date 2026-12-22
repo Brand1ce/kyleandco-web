@@ -216,7 +216,7 @@ body[data-page="research"] { --accent: var(--sky); }
       <h3 class="kc-modal-title">Let's talk about <em>your work.</em></h3>
       <p class="kc-modal-sub">Tell us where you're starting from. Kyle &amp; Co typically responds within two business days.</p>
       <iframe name="ml-kco-c-frame" style="display:none;"></iframe>
-      <form action="https://assets.mailerlite.com/jsonp/1555935/forms/185371122148050837/subscribe" method="post" target="ml-kco-c-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
+      <form action="/api/subscribe.php?f=inquiry" method="post" target="ml-kco-c-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem;">
           <input required type="text" name="fields[name]" placeholder="First name" class="kc-input">
           <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
@@ -252,6 +252,6 @@ body[data-page="research"] { --accent: var(--sky); }
 </style>
 <script>document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".kc-modal-overlay.open").forEach(function(m){m.classList.remove("open");});});</script>
 
-<script src="/assets/js/antibot.js" defer></script>
+<script src="/assets/js/antibot.js?v=2" defer></script>
 </body>
 </html>

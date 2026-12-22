@@ -683,10 +683,11 @@ body[data-page="research"] { --accent: var(--sky); }
     <h2>Stay <em>sharp.</em></h2>
     <p>Subscribe and you'll get the work as it ships.</p>
     <iframe name="ml-res-frame" style="display:none;"></iframe>
-    <form id="res-subscribe-form" action="https://assets.mailerlite.com/jsonp/1555935/forms/155676694376613273/subscribe" method="post" target="ml-res-frame" onsubmit="setTimeout(function(){document.getElementById('res-subscribe-form').style.display='none';document.getElementById('res-subscribe-success').style.display='block';},800);" style="max-width:420px;margin:0 auto;">
+    <form id="res-subscribe-form" action="/api/subscribe.php?f=newsletter" method="post" target="ml-res-frame" onsubmit="setTimeout(function(){document.getElementById('res-subscribe-form').style.display='none';document.getElementById('res-subscribe-success').style.display='block';},800);" style="max-width:420px;margin:0 auto;">
       <input type="hidden" name="ml-submit" value="1">
-      <div style="display:flex;gap:.6rem;">
-        <input required type="email" name="fields[email]" placeholder="Your email" style="flex:1;padding:.8rem 1.1rem;border-radius:8px;border:1px solid rgba(39,55,82,.2);font-family:inherit;font-size:.95rem;outline:none;">
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        <input required type="text" name="fields[name]" placeholder="First name" style="flex:1 1 140px;padding:.8rem 1.1rem;border-radius:8px;border:1px solid rgba(39,55,82,.2);font-family:inherit;font-size:.95rem;outline:none;">
+        <input required type="email" name="fields[email]" placeholder="Your email" style="flex:2 1 200px;padding:.8rem 1.1rem;border-radius:8px;border:1px solid rgba(39,55,82,.2);font-family:inherit;font-size:.95rem;outline:none;">
         <button type="submit" class="btn-primary">Subscribe <span aria-hidden="true">→</span></button>
       </div>
     </form>
@@ -716,7 +717,7 @@ body[data-page="research"] { --accent: var(--sky); }
       <h3 class="kc-modal-title">Let's talk about <em>your work.</em></h3>
       <p class="kc-modal-sub">Tell us where you're starting from and what you're working through. Kyle &amp; Co typically responds within two business days.</p>
       <iframe name="ml-kco-r-frame" style="display:none;"></iframe>
-      <form action="https://assets.mailerlite.com/jsonp/1555935/forms/185371122148050837/subscribe" method="post" target="ml-kco-r-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
+      <form action="/api/subscribe.php?f=inquiry" method="post" target="ml-kco-r-frame" onsubmit="setTimeout(function(){document.getElementById('kco-form-view').style.display='none';document.getElementById('kco-success').style.display='block';},1000)">
         <div class="kc-form-row">
           <input required type="text" name="fields[name]" placeholder="First name" class="kc-input">
           <input required type="text" name="fields[last_name]" placeholder="Last name" class="kc-input">
@@ -868,6 +869,6 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.que
   })();
 </script>
 
-<script src="/assets/js/antibot.js" defer></script>
+<script src="/assets/js/antibot.js?v=2" defer></script>
 </body>
 </html>
