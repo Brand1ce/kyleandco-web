@@ -150,18 +150,12 @@
 .ra-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin: 2.25rem 0 2rem; }
 .ra-card { border-radius: var(--r-lg); padding: 2rem 2.25rem; display: flex; flex-direction: column; align-items: flex-start; scroll-margin-top: 80px; }
 .ra-card h3 { font-weight: 400; font-size: 1.5rem; flex: 1; margin-bottom: 1.5rem; }
-
-.ra-pay { background: var(--navy); }
-.ra-pay .ra-in { display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; }
-.ra-pay h2 { color: var(--ivory); }
-.ra-pay p { color: rgba(247,241,234,.86); }
 .ra-close { background: var(--ivory); }
 .ra-close .ra-in { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .ra-close h2 { font-size: clamp(2.3rem, 4.6vw, 3.6rem); }
 .ra-close h2 + p { margin: 1.4rem 0 2.2rem; }
 .ra-close h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; letter-spacing: -.01em; color: var(--navy); margin-bottom: .7rem; }
 .ra-close h3 + p { margin: 0; }
-.ra-close p + h3 { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--lilac-300); }
 
 /* study panel */
 .ra-panel { border: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(580px, 100vw); max-width: none; background: var(--ivory); color: var(--navy); padding: 0; overflow-y: auto; }
@@ -184,8 +178,7 @@
 @media (max-width: 900px) {
   .ra section { padding: 3rem 1.5rem; }
   .ra .ra-hero { padding: 6rem 1.5rem 3rem; }
-  .ra-hero .ra-in, .ra-fraud .ra-in, .ra-pay .ra-in, .ra-close .ra-in { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
-  .ra-pay .ra-in { gap: 1.25rem; }
+  .ra-hero .ra-in, .ra-fraud .ra-in, .ra-close .ra-in { grid-template-columns: minmax(0,1fr); gap: 2.25rem; }
   .ra-art { padding: 1.25rem 1.4rem .75rem; }
   .ra-art svg { max-width: 300px; }
   .ra-row, .ra-grid { grid-template-columns: minmax(0,1fr); }
@@ -348,13 +341,6 @@
   </div>
 </section>
 
-<section class="ra-pay">
-  <div class="ra-in">
-    <h2>Vendors pay for this work, and here is what that buys</h2>
-    <p>Research costs money, and vendors fund ours. A flagship has underwriters. A Compass is funded by every vendor in it, so no single company carries it. Paying gets a vendor into the work. It never changes a finding. Vendors can correct a fact, and we decide what it means. Every report names who paid.</p>
-  </div>
-</section>
-
 <section class="ra-close">
   <div class="ra-in">
     <div>
@@ -363,8 +349,6 @@
       <button class="btn-primary" data-meet="closer">Book a meeting <span aria-hidden="true">→</span></button>
     </div>
     <div>
-      <h3>Get known by the people you sell to</h3>
-      <p>Join us for a webinar, an event or a podcast, where HR and talent leaders can hear how you think before they sit through a demo.</p>
       <h3>Get advice before you commit</h3>
       <p>Bring an analyst your positioning, your product plan or your next launch. We will tell you what holds up and what a buyer is going to question.</p>
     </div>
