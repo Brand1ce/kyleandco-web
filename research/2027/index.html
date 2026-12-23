@@ -174,6 +174,24 @@
 .ra-close h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.15; letter-spacing: -.01em; color: var(--navy); margin-bottom: .7rem; }
 .ra-close h3 + p { margin: 0; }
 
+.ra-bar { position: fixed; z-index: 90; left: 50%; bottom: 1.25rem; width: min(920px, calc(100vw - 2rem)); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .8rem .8rem .8rem 1.75rem; border-radius: 20px; background: var(--navy); color: var(--ivory); box-shadow: 0 10px 34px rgba(23,35,57,.28); transform: translate(-50%, 160%); visibility: hidden; transition: transform .3s cubic-bezier(.22,1,.36,1), visibility .3s; }
+.ra-bar.on { transform: translate(-50%, 0); visibility: visible; }
+.ra-bar p { color: var(--ivory); font-size: 1rem; line-height: 1.4; margin: 0; }
+.ra-bar .btn-primary { background: var(--cream); color: var(--navy); flex: none; }
+.ra-way { background: var(--white); border-radius: var(--r-lg); padding: 1.6rem 1.75rem 1.75rem; margin-top: 1rem; }
+.ra-way h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; line-height: 1.2; color: var(--navy); margin-bottom: .5rem; }
+.ra-way > button { margin-top: 1.1rem; }
+.ra-way ul { list-style: none; padding: 0; margin: .8rem 0 0; }
+.ra-way li + li { border-top: 1px solid var(--lilac-200); }
+.ra-way li button { display: flex; align-items: baseline; gap: .9rem; width: 100%; min-height: 48px; padding: .7rem 0; border: 0; background: none; font: 500 1rem/1.4 var(--font-body); color: var(--navy); text-align: left; cursor: pointer; }
+.ra-way li button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ra-way li b { min-width: 1.9rem; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--lilac-900); }
+@media (max-width: 700px) { .ra-bar { bottom: .75rem; padding: .6rem; } .ra-bar p { display: none; } .ra-bar .btn-primary { flex: 1; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .ra-bar { transition: none; } }
+
+/* keep the hero button on screen on a laptop */
+@media (min-width: 901px) { .ra .ra-hero { padding-top: 5.75rem; } .ra .ra-hero h1 { font-size: clamp(2.6rem, 4.1vw, 3.6rem); } .ra-hero .ra-act { margin-top: 1.4rem; } }
+
 /* study panel */
 .ra-panel { border: 0; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(580px, 100vw); max-width: none; background: var(--ivory); color: var(--navy); padding: 0; overflow-y: auto; }
 .ra-panel::backdrop { background: rgba(23,35,57,.55); }
@@ -246,7 +264,7 @@
       <p>A CEO asks why the AI pilot is still a pilot. A store manager asks why the new hire stopped showing up. A buyer asks how your product differs from the sixty others that say the same thing.</p>
       <p>Someone has to answer, and we want that person to have evidence. Kyle &amp; Co is an independent research firm. We survey thousands of HR and talent leaders, look closely at the technology they are sold, and publish what we find.</p>
       <div class="ra-act">
-        <a href="#studies" class="btn-primary">Explore the research <span aria-hidden="true">↓</span></a>
+        <div class="ra-act"><button class="btn-primary" data-partner="hero">Partner with us <span aria-hidden="true">→</span></button><a href="#studies" class="btn-ghost">Explore the research</a></div>
       </div>
     </div>
     <div class="ra-index">
@@ -347,7 +365,7 @@
         <div class="ra-when"><b>Q1</b><span><strong>State of Hourly &amp; Frontline Hiring</strong>Led by Matt Charney</span></div>
         <h3>What would hourly workers say about how you hire?</h3>
         <div data-story="hourly"><p>About 80 million Americans are paid by the hour, according to the Bureau of Labor Statistics. That is more than half of everyone on a payroll. We plan to ask them and the companies hiring them the same questions, then put the answers side by side. The gaps will show where a good worker gives up on an application, or on a job in its first month.</p></div>
-        <div class="ra-act"><button class="btn-primary" data-open="hourly">See the study</button></div>
+        <div class="ra-act"><button class="btn-primary" data-open="hourly" data-who="vendor">Underwrite this study</button><button class="btn-ghost" data-open="hourly" data-who="leader">Send me the report</button></div>
       </div>
     </article>
 
@@ -357,7 +375,7 @@
         <div class="ra-when"><b>Q2</b><span><strong>AI Momentum Model refresh</strong>Led by Kyle Lagunas</span></div>
         <h3>Why is the AI pilot still a pilot?</h3>
         <div data-story="momentum"><p>Our first model found nine patterns in how HR teams take on AI. We gave them names, like the Parked Explorer, the Scrappy Experimenter and the Starved Operator. You may recognize the team you work on, or the customer you are trying to help. This year we go back to find out what gets a team moving again.</p></div>
-        <div class="ra-act"><button class="btn-primary" data-open="momentum">See the study</button></div>
+        <div class="ra-act"><button class="btn-primary" data-open="momentum" data-who="vendor">Underwrite this study</button><button class="btn-ghost" data-open="momentum" data-who="leader">Send me the report</button></div>
       </div>
     </article>
 
@@ -367,7 +385,7 @@
         <div class="ra-when"><b>Q3</b><span><strong>Talent Transformation Yearbook</strong>Led by Kyle Lagunas</span></div>
         <h3>What did talent teams get done this year?</h3>
         <div data-story="yearbook"><p>The loudest forecast of 2026 said AI could eliminate as much as half of HR staffing. We asked 500 HR and talent leaders what happened. 58% had grown their teams, and 20% had cut them. In 2027 we will grade the predictions again and recognize the teams that did the work.</p></div>
-        <div class="ra-act"><button class="btn-primary" data-open="yearbook">See the study</button></div>
+        <div class="ra-act"><button class="btn-primary" data-open="yearbook" data-who="vendor">Underwrite this study</button><button class="btn-ghost" data-open="yearbook" data-who="leader">Send me the report</button></div>
       </div>
     </article>
 
@@ -377,7 +395,7 @@
         <div class="ra-when"><b>Q4</b><span><strong>State of AI in HR</strong>Led by Kyle Lagunas and Matt Charney</span></div>
         <h3>Whose job changes when HR buys AI?</h3>
         <div data-story="ai-in-hr"><p>Every AI purchase lands on somebody’s desk. We will look at what HR teams are buying, what they are using, and which skills and roles look different afterward.</p></div>
-        <div class="ra-act"><button class="btn-primary" data-open="ai-in-hr">See the study</button></div>
+        <div class="ra-act"><button class="btn-primary" data-open="ai-in-hr" data-who="vendor">Underwrite this study</button><button class="btn-ghost" data-open="ai-in-hr" data-who="leader">Send me the report</button></div>
       </div>
     </article>
   </div>
@@ -411,6 +429,38 @@
   </div>
 </section>
 </main>
+
+<div class="ra-bar" id="ra-bar" inert>
+  <p>The Fraud Compass is open to vendors, and four studies are open to underwriters.</p>
+  <button class="btn-primary" data-partner="bar">Partner with us <span aria-hidden="true">→</span></button>
+</div>
+
+<dialog class="ra-panel" id="ra-partner" aria-labelledby="ra-partner-title">
+  <button class="ra-x" type="button" aria-label="Close" data-close>&#x2715;</button>
+  <div class="ra-panel-in">
+    <h2 id="ra-partner-title">Three ways to be part of it</h2>
+    <section class="ra-way" style="background:#cfdff2">
+      <h3>Join the Fraud Compass</h3>
+      <p>For companies that sell a fraud tool. We put up to 12 products through the same evaluation, and you check the facts before we publish.</p>
+      <button class="btn-primary" data-open="fraud" data-who="vendor">Join the RFI <span aria-hidden="true">→</span></button>
+    </section>
+    <section class="ra-way">
+      <h3>Underwrite a study</h3>
+      <p>Underwriters make a study possible, and the report says so. Pick the question your buyers are asking.</p>
+      <ul>
+        <li><button data-open="hourly" data-who="vendor"><b>Q1</b>What would hourly workers say about how you hire?</button></li>
+        <li><button data-open="momentum" data-who="vendor"><b>Q2</b>Why is the AI pilot still a pilot?</button></li>
+        <li><button data-open="yearbook" data-who="vendor"><b>Q3</b>What did talent teams get done this year?</button></li>
+        <li><button data-open="ai-in-hr" data-who="vendor"><b>Q4</b>Whose job changes when HR buys AI?</button></li>
+      </ul>
+    </section>
+    <section class="ra-way" style="background:var(--cream)">
+      <h3>Talk to us first</h3>
+      <p>For a launch coming up, or a message that isn’t landing. Tell us what you are working on, and in 30 minutes we will tell you where we can help.</p>
+      <button class="btn-primary" data-meet="partner">Book a meeting <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
+</dialog>
 
 <dialog class="ra-panel" id="ra-panel" aria-labelledby="ra-title">
   <button class="ra-x" type="button" aria-label="Close" data-close>&#x2715;</button>
@@ -473,7 +523,7 @@
       done: 'You are on the list. We will email you when this Compass opens to vendors.' }
   };
   function $(id) { return document.getElementById(id); }
-  var panel = $('ra-panel'), current = null;
+  var panel = $('ra-panel'), partner = $('ra-partner'), bar = $('ra-bar'), current = null;
   function track(name, data) { if (window.gtag) gtag('event', name, data); }
 
   function showForm(who) {
@@ -489,13 +539,14 @@
     }).join('') + '<div class="ra-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
       '<p class="ra-note" role="alert"></p><button class="btn-primary" type="submit">' + button + '</button>';
   }
-  function openStudy(id, who) {
+  function openStudy(id, who, short) {  // short: the person has read the story on the page, so go to the form
     var study = STUDIES[id]; if (!study) return;
     current = id;
     var story = document.querySelector('[data-story="' + id + '"]');
     $('ra-when').innerHTML = '<b>' + study.when[0] + '</b><span><strong>' + study.when[1] + '</strong>' + study.when[2] + '</span>';
     $('ra-title').textContent = study.title;
     $('ra-context').innerHTML = study.context || (story ? story.innerHTML : LATER);
+    $('ra-context').hidden = !!short;
     $('ra-pick').style.display = study.form ? '' : 'none';
     $('ra-extra').innerHTML = study.extra || '';
     showForm(who || 'vendor');
@@ -506,10 +557,12 @@
   function fromHash() { openStudy(location.hash.slice(1)); }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open],[data-pick],[data-meet],[data-close],a[href^="#"]');
-    if (e.target === panel) return panel.close();
+    var t = e.target.closest('[data-open],[data-pick],[data-meet],[data-partner],[data-close],a[href^="#"]');
+    if (e.target === panel || e.target === partner) return e.target.close();
     if (!t) return;
-    if (t.dataset.open) openStudy(t.dataset.open, t.dataset.who);
+    if (partner.open) partner.close();
+    if (t.dataset.partner) { track('partner_open', { position: t.dataset.partner }); partner.showModal(); partner.scrollTop = 0; }
+    else if (t.dataset.open) openStudy(t.dataset.open, t.dataset.who, !!t.closest('.ra-row'));
     else if (t.dataset.pick) showForm(t.dataset.pick);
     else if (t.dataset.meet) { track('book_meeting', { position: t.dataset.meet }); $('kco-modal').classList.add('open'); }
     else if ('close' in t.dataset) panel.close();
@@ -578,6 +631,14 @@
     document.querySelectorAll('[data-play]').forEach(function (v) { v.classList.add('ra-play'); onView.observe(v); });
   }
 
+  // Keep "Partner with us" in view between the hero and the closing section, which have their own buttons.
+  var own = [];
+  var watch = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { own = own.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) own.push(e.target); });
+    var on = !own.length && scrollY > 200;
+    bar.classList.toggle('on', on); bar.inert = !on;
+  });
+  watch.observe(document.querySelector('.ra-hero .btn-primary')); watch.observe(document.querySelector('.ra-close'));
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
