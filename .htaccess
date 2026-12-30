@@ -26,6 +26,10 @@ RewriteRule ^practitioners(/.*)?$ /aicouncil/ [R=301,L]
 # Static /blog/ copies of posts that live in WordPress -> the WordPress post (one URL per post)
 RewriteRule ^blog/(ai-governance-hr|ai-prototypes-hr-teams|ai-value-realization)(/.*)?$ /$1/ [R=301,L]
 
+# Short link for vendors: book a Fraud Compass RFI call (Google booking page).
+# 302, so the booking page can change without browsers remembering the old one.
+RewriteRule ^jointherfi/?$ https://calendar.app.google/eGGF8WFd3qdkti717 [NC,R=302,L]
+
 # Redirect old Insights page (and any sub-path) -> Research
 RewriteRule ^insights(/.*)?$ /research/ [R=301,L]
 
