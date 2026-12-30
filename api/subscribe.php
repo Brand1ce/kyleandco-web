@@ -108,7 +108,13 @@ $FORMS = [
     'required' => ['name', 'company', 'persona', 'underwriting_studies', 'underwriting_message_for_buyers'],
     'allowed'  => ['last_name', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'],
   ],
-  // 2027 research agenda: send me the report.
+  // 2027 research agenda: vendors who want to be kept in the loop. Same group and email as agenda-report.
+  'agenda-loop' => [
+    'groups'   => ['207585326861911399'],
+    'required' => ['name', 'company', 'persona', 'reports_requested'],
+    'allowed'  => ['last_name', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'],
+  ],
+  // 2027 research agenda: practitioners who want to be kept in the loop, and the 2026 fraud report.
   'agenda-report' => [
     'groups'   => ['207585326861911399'],
     'required' => ['name', 'job_title', 'persona', 'reports_requested'],
