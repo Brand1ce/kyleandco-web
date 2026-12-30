@@ -484,7 +484,7 @@
 (function () {
   var UNDERWRITE = '<p>Underwriters make this study possible, and the report says so. You can correct a fact. The findings are ours.</p>';
   var STUDIES = {
-    fraud: { when: ['Q1', 'The Fraud Category Compass', 'First up, and open to vendors'], title: 'What can a fraud tool catch, and what will it miss?', form: true,
+    fraud: { when: ['Q1', 'The Fraud Category Compass', 'First up, and open to vendors'], title: 'What can a fraud tool catch, and what will it miss?', form: true, ask: 'Not ready to chat about the Fraud Compass?',
       context: '<p>A fake candidate can show up at any point in hiring, from the application to the first months on the job. We are evaluating products that help employers confirm a person is who they say they are.</p>',
       leader: '<p>You will be able to walk into a demo knowing what to ask, and walk into your security team’s office knowing what your tools leave uncovered.</p>',
       vendor: '<p>You know what your product does. Here is a chance to have someone outside your company say so. We will ask for a written response with evidence within two weeks, a 60 to 90 minute demo, and hands-on access where you can give it. You check the facts before we publish, then sit down with our analysts to talk through where you stand.</p><p>To be considered, your product needs to be built for recruiting, sold on its own, and available today.</p>',
@@ -540,7 +540,7 @@
     $('ra-form').dataset.form = key;
     $('ra-form').action = '/api/subscribe.php?f=' + form.f;
     $('ra-form').__kcoTouch = 0;  // antibot.js times each form from its first click
-    $('ra-form').innerHTML = '<h3>' + button + '</h3>' + form.fields.map(function (f) {
+    $('ra-form').innerHTML = '<h3>' + (key === 'loop' ? study.ask || 'Not ready to chat about underwriting this study?' : button) + '</h3>' + form.fields.map(function (f) {
       var attrs = ' id="ra-' + f[0] + '" name="fields[' + f[0] + ']" required' + (f[3] ? ' autocomplete="' + f[3] + '"' : '');
       return '<label>' + f[1] + (f[2] === 'textarea' ? '<textarea rows="3"' + attrs + '></textarea>' : '<input type="' + f[2] + '"' + (f[2] === 'number' ? ' min="0"' : '') + attrs + '>') + '</label>';
     }).join('') + '<div class="ra-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>' +
