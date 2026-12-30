@@ -28,7 +28,8 @@ RewriteRule ^blog/(ai-governance-hr|ai-prototypes-hr-teams|ai-value-realization)
 
 # Short link for vendors: book a Fraud Compass RFI call (Google booking page).
 # 302, so the booking page can change without browsers remembering the old one.
-RewriteRule ^jointherfi/?$ https://calendar.app.google/eGGF8WFd3qdkti717 [NC,R=302,L]
+# QSD drops email tracking tags, which the booking page does not need.
+RewriteRule ^jointherfi/?$ https://calendar.app.google/eGGF8WFd3qdkti717 [NC,QSD,R=302,L]
 
 # Redirect old Insights page (and any sub-path) -> Research
 RewriteRule ^insights(/.*)?$ /research/ [R=301,L]
