@@ -214,7 +214,9 @@
 .ra-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .ra-note { font-weight: 500; color: #9B2C2C; }
 .ra-note:not(:empty) { margin-bottom: .9rem; }
-.ra-extra { margin-top: 1.25rem; }
+.ra-past { background: var(--white); border-radius: var(--r-lg); padding: 1.6rem 1.75rem 1.75rem; margin: 1.5rem 0; }
+.ra-past h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: .35rem 0 .6rem; }
+.ra-past .btn-primary { margin-top: 1.1rem; }
 
 @media (max-width: 900px) {
   .ra section { padding: 3rem 1.5rem; }
@@ -345,7 +347,7 @@
         <p class="ra-out">Out now</p>
         <p>The report is about the problem. It follows fraud through nine stages of hiring, walks through three real cases, and maps the 60-plus vendors in the market.</p>
         <p>Read it to find where you are exposed, and to settle who on your team owns the response.</p>
-        <div><button class="btn-ghost" data-open="fraud" data-who="leader">Send me the 2026 report</button></div>
+        <div><a class="btn-ghost" href="/candidatefraud/report/">Read the 2026 report</a></div>
       </article>
       <article class="next">
         <h4>The Fraud Category Compass</h4>
@@ -475,7 +477,6 @@
     </div>
     <div id="ra-who"></div>
     <form class="ra-form" id="ra-form"></form>
-    <p class="ra-extra" id="ra-extra"></p>
   </div>
 </dialog>
 
@@ -485,25 +486,25 @@
   var STUDIES = {
     fraud: { when: ['Q1', 'The Fraud Category Compass', 'First up, and open to vendors'], title: 'What can a fraud tool catch, and what will it miss?', form: true,
       context: '<p>A fake candidate can show up at any point in hiring, from the application to the first months on the job. We are evaluating products that help employers confirm a person is who they say they are.</p>',
-      leader: '<p>You will be able to walk into a demo knowing what to ask, and walk into your security team’s office knowing what your tools leave uncovered.</p><p>Sign up and we will send you the 2026 report now, then email you when the Compass publishes.</p>',
+      leader: '<p>You will be able to walk into a demo knowing what to ask, and walk into your security team’s office knowing what your tools leave uncovered.</p>',
       vendor: '<p>You know what your product does. Here is a chance to have someone outside your company say so. We will ask for a written response with evidence within two weeks, a 60 to 90 minute demo, and hands-on access where you can give it. You check the facts before we publish, then sit down with our analysts to talk through where you stand.</p><p>To be considered, your product needs to be built for recruiting, sold on its own, and available today.</p>',
-      // The 2026 report is out now, so this panel hands it over as well as signing the person up for the Compass.
-      report: { button: 'Send me the 2026 report',
-        done: 'Thank you. The 2026 Candidate Fraud Report is on its way to your inbox. We will email you when the Fraud Category Compass publishes.</p><p><a class="btn-link" href="/candidatefraud/report/">Read the 2026 report now</a>' } },
+      past: ['The 2026 Candidate Fraud Report', '/candidatefraud/report/', 'Follow fraud through nine stages of hiring and find where you are exposed.'] },
     hourly: { when: ['Q1', 'State of Hourly &amp; Frontline Hiring', 'Led by Matt Charney'], title: 'What would hourly workers say about how you hire?', form: true,
       leader: '<p>Find the step where your applicants give up, and hear why from people who apply for jobs like yours.</p>',
-      vendor: '<p>Hear what workers think of applying before you plan your next feature or campaign.</p>' + UNDERWRITE },
+      vendor: '<p>Hear what workers think of applying before you plan your next feature or campaign.</p>' + UNDERWRITE,
+      past: ['The Raw Materials: Early-Career Hiring in the AI Era', '/research/raw-materials/Kyle-and-Co-x-CoderPad-The-Raw-Materials-Early-Career-Hiring-in-the-AI-Era.pdf', 'The closest we have so far. It covers the signals employers rely on when the resume can’t be trusted.'] },
     momentum: { when: ['Q2', 'AI Momentum Model refresh', 'Led by Kyle Lagunas'], title: 'Why is the AI pilot still a pilot?', form: true,
       leader: '<p>Put a name to where your team is stuck, and bring your boss a case for the next step.</p>',
       vendor: '<p>Tell which customers are ready for your product and which need help first.</p>' + UNDERWRITE,
-      extra: '<a class="btn-link" href="/research/ai-momentum-model/">Read the current AI Momentum Model</a>' },
+      past: ['The current AI Momentum Model', '/research/ai-momentum-model/', 'Nine archetypes that show where your organization sits with AI.'] },
     yearbook: { when: ['Q3', 'Talent Transformation Yearbook', 'Led by Kyle Lagunas'], title: 'What did talent teams get done this year?', form: true,
       leader: '<p>Answer the next prediction someone quotes in a budget meeting.</p>',
       vendor: '<p>See what your customers got done this year, in their own numbers.</p>' + UNDERWRITE,
-      extra: '<a class="btn-link" href="/research/talent-class-of-2026/">See the 2026 Yearbook</a>' },
+      past: ['The 2026 Talent Transformation Yearbook', '/research/talent-class-of-2026/', 'What 500 HR and talent leaders put to work this year.'] },
     'ai-in-hr': { when: ['Q4', 'State of AI in HR', 'Led by Kyle Lagunas and Matt Charney'], title: 'Whose job changes when HR buys AI?', form: true,
       leader: '<p>Plan for the roles that change before they change.</p>',
-      vendor: '<p>Talk about your product in terms of the job it changes.</p>' + UNDERWRITE },
+      vendor: '<p>Talk about your product in terms of the job it changes.</p>' + UNDERWRITE,
+      past: ['The 2026 Talent Transformation Yearbook', '/research/talent-class-of-2026/', '500 HR and talent leaders on what they bought, what they deployed, and what changed in hiring.'] },
     assessments: { when: ['Q2', 'Assessments Compass', 'Led by Kyle Lagunas'], title: 'What can a test tell you about a person?' },
     'hourly-compass': { when: ['Q2', 'Hourly Compass', 'Led by Matt Charney'], title: 'Which tools hold up when you hire by the hundreds?' },
     ats: { when: ['Q3', 'ATS Compass', 'Led by Kyle Lagunas and Matt Charney'], title: 'What should you expect from the system you work in all day?' },
@@ -516,21 +517,26 @@
   var FORMS = {
     loop: { f: 'agenda-loop', persona: 'HR tech vendor', study: 'reports_requested', button: 'Keep me in the loop', fields: [NAME, EMAIL, CO],
       done: 'You are on the list. We will email you when this publishes.' },
-    report: { f: 'agenda-report', persona: 'Practitioner', study: 'reports_requested', button: 'Keep me in the loop', fields: [NAME, EMAIL, ['job_title', 'Job title', 'text', 'organization-title']],
-      done: 'You are on the list. We will email you when this study publishes.' },
+    report: { f: 'agenda-report', persona: 'Practitioner', study: 'reports_requested', button: 'Email me when it publishes', fields: [NAME, EMAIL, ['job_title', 'Job title', 'text', 'organization-title']],
+      done: 'You are on the list. We will email you when this publishes.' },
     opens: { f: 'agenda-opens', persona: 'HR tech vendor', study: 'compass_alerts_requested', button: 'Tell me when it opens', fields: [NAME, EMAIL, CO],
       done: 'You are on the list. We will email you when this Compass opens to vendors.' }
   };
   var BOOK = '<p class="ra-book"><a class="btn-primary" href="/jointherfi" data-book="panel">Book a partnership call</a></p>';
+  function reading(past) {
+    return '<section class="ra-past"><p>Read while you wait</p><h3>' + past[0] + '</h3><p>' + past[2] + '</p><a class="btn-primary" href="' + past[1] + '" data-read>Read it now</a></section>' +
+      '<button type="button" class="btn-link" data-signup>Email me when the 2027 research publishes</button>';
+  }
   function $(id) { return document.getElementById(id); }
   var panel = $('ra-panel'), partner = $('ra-partner'), bar = $('ra-bar'), current = null;
   function track(name, data) { if (window.gtag) gtag('event', name, data); }
 
   function showForm(who) {
-    var study = STUDIES[current], key = !study.form ? 'opens' : who === 'leader' ? 'report' : 'loop', form = FORMS[key], button = (study[key] || form).button;
-    $('ra-who').innerHTML = (study[who] || '') + (key === 'loop' && who ? BOOK : '');
+    var study = STUDIES[current], key = !study.form ? 'opens' : who === 'leader' ? 'report' : 'loop', form = FORMS[key], button = form.button;
+    $('ra-who').innerHTML = (study[who] || '') + (key === 'loop' && who ? BOOK : key === 'report' ? reading(study.past) : '');
+    if (key === 'report') $('ra-context').hidden = false;  // leaders get the preview of the study
     panel.querySelectorAll('[data-pick]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.pick === who); });
-    $('ra-form').hidden = !!study.form && !who;  // ask who they are first, so the right role is saved
+    $('ra-form').hidden = !!study.form && who !== 'vendor';  // ask who they are first. Leaders read, and can ask for the form.
     $('ra-form').dataset.form = key;
     $('ra-form').action = '/api/subscribe.php?f=' + form.f;
     $('ra-form').__kcoTouch = 0;  // antibot.js times each form from its first click
@@ -549,7 +555,6 @@
     $('ra-context').innerHTML = study.context || (story ? story.innerHTML : LATER);
     $('ra-context').hidden = !!short;
     $('ra-pick').style.display = study.form ? '' : 'none';
-    $('ra-extra').innerHTML = study.extra || '';
     showForm(who);
     if (!panel.open) panel.showModal();
     panel.scrollTop = 0;
@@ -559,13 +564,15 @@
   function fromHash() { openStudy(location.hash.slice(1), /utm_campaign=\w*vendors/.test(location.search) ? 'vendor' : ''); }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open],[data-pick],[data-book],[data-partner],[data-close],a[href^="#"]');
+    var t = e.target.closest('[data-open],[data-pick],[data-book],[data-read],[data-signup],[data-partner],[data-close],a[href^="#"]');
     if (e.target === panel || e.target === partner) return e.target.close();
     if (!t) return;
     if (partner.open) partner.close();
     if (t.dataset.partner) { track('partner_open', { position: t.dataset.partner }); partner.showModal(); partner.scrollTop = 0; }
     else if (t.dataset.open) openStudy(t.dataset.open, t.dataset.who, !!t.closest('.ra-row'));
     else if (t.dataset.pick) showForm(t.dataset.pick);
+    else if ('read' in t.dataset) track('past_research', { study: current });
+    else if ('signup' in t.dataset) { t.hidden = true; $('ra-form').hidden = false; $('ra-name').focus(); }
     else if (t.dataset.book) { track('book_meeting', { position: t.dataset.book === 'panel' ? current : t.dataset.book }); }
     else if ('close' in t.dataset) panel.close();
     else if (STUDIES[t.getAttribute('href').slice(1)]) { e.preventDefault(); openStudy(t.getAttribute('href').slice(1)); history.replaceState(null, '', t.getAttribute('href')); }
@@ -598,7 +605,7 @@
     send(el, data).then(function () {
       track('study_form', { study: study, form: key });
       try { localStorage.setItem('ra_' + key, JSON.stringify(picked)); } catch (err) {}
-      if (current === study && el.dataset.form === key) el.innerHTML = '<div role="status"><p>' + (STUDIES[study][key] || form).done + '</p></div>';
+      if (current === study && el.dataset.form === key) el.innerHTML = '<div role="status"><p>' + form.done + '</p></div>';
     }, function () {
       button.disabled = false;
       if (el.contains(button)) note('Your details did not send. Please try again, or email info@kyleandco.com.');
